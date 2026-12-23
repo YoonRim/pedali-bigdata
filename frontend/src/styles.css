@@ -120,3 +120,31 @@ tr.sel td { background: #eef3fb; }
   .s3 { grid-column: span 12; } .top-in, .bar2, .wrap, .foot { padding-left: 16px; padding-right: 16px; }
   .rank { grid-template-columns: 10px 84px 1fr auto; } .rank .pct { display: none; }
 }
+
+/* carte */
+.mapbox { transition: background .5s; position: relative; height: 520px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #f7f9fc; }
+.mapbox svg { width: 100%; height: 100%; display: block; }
+.reg { transition: fill-opacity .15s; }
+.reg.city { cursor: pointer; }
+.reg:hover { fill-opacity: 1; }
+.clabel { fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-linejoin: round; }
+.csub2 { font-weight: 400; fill: var(--muted); }
+.maplegend { position: absolute; left: 12px; top: 12px; background: rgba(255,255,255,.92); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: var(--text); }
+.maplegend span { display: flex; align-items: center; gap: 8px; }
+.maplegend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.maplegend i.ring { border-radius: 50%; border: 2px solid var(--ink); background: transparent; }
+.maptip { position: absolute; pointer-events: none; z-index: 5; max-width: 260px; }
+.crow { display: grid; grid-template-columns: 10px 1fr auto auto; align-items: center; gap: 12px; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 12px 6px; cursor: pointer; border-radius: 0; }
+.crow:first-child { border-top: 0; }
+.crow:hover { background: var(--soft); }
+.crow.on { background: #eef3fb; }
+.csub { display: block; color: var(--muted); font-size: 12px; }
+.cnum { text-align: right; }
+.cnum b { display: block; font-weight: 600; color: var(--ink); }
+.zrow { grid-template-columns: 120px 1fr 34px; padding: 6px 0; }
+.scalebar { position: absolute; left: 14px; bottom: 58px; height: 8px; border: 2px solid var(--ink); border-top: 0; font-size: 12px; color: var(--ink); text-align: center; }
+.scalebar span { position: relative; top: 8px; background: rgba(255,255,255,.85); padding: 0 4px; border-radius: 3px; }
+.schema { position: absolute; left: 14px; bottom: 10px; right: 14px; font-size: 12px; color: var(--muted); }
+.maplegend i.dot { border-radius: 50%; border: 1px solid rgba(15,26,54,.65); width: 12px; height: 12px; margin: 1px; }
+.mapback { position: absolute; right: 12px; top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 13px; cursor: pointer; color: var(--ink); }
+.mapback:hover { background: var(--soft); }

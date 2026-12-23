@@ -38,6 +38,23 @@ const g = load("results_partie6_graphframes.json");
 const c = load("results_partie6_comparaison.json");
 const kpi = load("frontend_kpi.json") || [];
 
+// Stations : data/stations.json du projet (une ligne JSON par station), sinon copie fournie dans seed-data.
+function loadStations() {
+  const candidates = [
+    { name: "data", file: path.resolve(root, "..", "data", "stations.json") },
+    { name: "seed-data", file: path.join(root, "seed-data", "stations.json") },
+  ];
+  for (const { name, file } of candidates) {
+    if (!fs.existsSync(file)) continue;
+    const rows = fs.readFileSync(file, "utf8").split(/\r?\n/).filter((l) => l.trim()).map((l) => JSON.parse(l));
+    sources["stations.json"] = name;
+    return rows.map((r) => ({ id: r.station_id, name: r.name, city: r.city, district: r.district, zone: r.zone_type, capacity: r.capacity, lat: r.latitude, lon: r.longitude }));
+  }
+  sources["stations.json"] = "absent";
+  return [];
+}
+const stations = loadStations();
+
 const queries = (res, names) =>
   names
     .filter((n) => res && res[n])
@@ -102,6 +119,7 @@ const out = {
     shortestPaths: c.plus_courts_chemins,
   },
   kpi,
+  stations,
 };
 
 fs.mkdirSync(path.join(root, "public", "data"), { recursive: true });

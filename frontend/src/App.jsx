@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import MAROC from "./data/maroc.json";
 import { Bar, BarChart, Cell, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 /* Couleurs des villes : ordre fixe, palette validée (daltonisme, contraste, adjacence). */
@@ -64,6 +65,180 @@ function Kpi({ label, value, unit, delta, series }) {
         </div>
       </div>
     </div>
+  );
+}
+
+
+/* Carte du Maroc : 12 régions (SVG hors ligne), villes du réseau, stations. */
+const CITY_REGION = { Casablanca: "MA-06", Rabat: "MA-04", Marrakech: "MA-07", Tanger: "MA-01" };
+const REGION_CITY = Object.fromEntries(Object.entries(CITY_REGION).map(([c, r]) => [r, c]));
+const LABEL = { Casablanca: { ox: -62, oy: 14 }, Rabat: { ox: 70, oy: -22 }, Marrakech: { ox: 76, oy: 18 }, Tanger: { ox: -58, oy: -4 } };
+const FULL = [-30, -26, MAROC.w + 60, MAROC.h + 40];
+const proj = (lat, lon) => [(lon * Math.PI / 180 - MAROC.mx) * MAROC.scale, (MAROC.my - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))) * MAROC.scale];
+
+function useViewBox(target) {
+  const [vb, setVb] = useState(target);
+  const cur = useRef(target);
+  useEffect(() => {
+    const from = cur.current, t0 = performance.now(), dur = 550;
+    let raf;
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      cur.current = from.map((v, i) => v + (target[i] - v) * e);
+      setVb(cur.current);
+      if (p < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [target.join(",")]); // eslint-disable-line react-hooks/exhaustive-deps
+  return vb;
+}
+
+function CityMap({ d, kpi, cur, city, setCity, winLabel }) {
+  const [mode, setMode] = useState("villes");
+  const [tip, setTip] = useState(null);
+  const box = useRef(null);
+  const stations = d.stations || [];
+  const byId = useMemo(() => Object.fromEntries(stations.map((s) => [s.id, s])), [stations]);
+  const info = useMemo(() => Object.fromEntries(CITIES.map((c) => {
+    const st = stations.filter((s) => s.city === c), n = st.length || 1;
+    const [x, y] = proj(st.reduce((a, s) => a + s.lat, 0) / n, st.reduce((a, s) => a + s.lon, 0) / n);
+    return [c, { n: st.length, cap: st.reduce((a, s) => a + s.capacity, 0), x, y }];
+  })), [stations]);
+
+  const target = useMemo(() => {
+    if (city === "Toutes") return FULL;
+    const pts = stations.filter((s) => s.city === city).map((s) => proj(s.lat, s.lon));
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const w = (x1 - x0) * 1.3, h = (y1 - y0) * 1.3, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const ratio = 1.6, W = Math.max(w, h * ratio, 6), H = W / ratio;
+    return [cx - W / 2, cy - H / 2, W, H];
+  }, [city, stations]);
+  const vb = useViewBox(target);
+
+  if (!stations.length) return <section className="card s12"><h2>Carte du Maroc</h2><p className="note">Aucune station trouvée : vérifiez data/stations.json puis lancez npm run sync.</p></section>;
+
+  const k = vb[2] / (MAROC.w + 60);
+  const zoomed = city !== "Toutes";
+  const land = Math.min(1, Math.max(0, (k - 0.04) / 0.45)); // le contour s'efface quand on zoome sur une ville
+  const bw = box.current?.clientWidth || 820, bh = box.current?.clientHeight || 520;
+  const pxPerUnit = Math.min(bw / vb[2], bh / vb[3]);
+  const cityLat = zoomed ? stations.filter((s) => s.city === city).reduce((t, s, _, arr) => t + s.lat / arr.length, 0) : 0;
+  const kmPerUnit = zoomed ? (6371 * Math.cos((cityLat * Math.PI) / 180)) / MAROC.scale : 1;
+  const scaleKm = zoomed ? [1, 2, 5, 10, 20, 50].find((km) => (km / kmPerUnit) * pxPerUnit >= 70) || 50 : 0;
+  const scalePx = zoomed ? (scaleKm / kmPerUnit) * pxPerUnit : 0;
+  const win = Object.fromEntries(CITIES.map((c) => { const r = kpi.find((x) => x.window_start === cur && x.city === c); return [c, { trips: r?.nb_trajets_termines ?? 0, ca: r?.ca_mad ?? 0 }]; }));
+  const maxTrips = Math.max(1, ...CITIES.map((c) => win[c].trips));
+  const alerts = (d.graph?.reco || []).filter((r) => byId[r.station]);
+  const alertCount = (c) => alerts.filter((r) => r.city === c).length;
+  const pick = (c) => setCity(city === c ? "Toutes" : c);
+  const zoneCount = Object.entries(stations.filter((s) => city === "Toutes" || s.city === city).reduce((m, s) => { m[s.zone] = (m[s.zone] || 0) + 1; return m; }, {})).sort((x, y) => y[1] - x[1]);
+  const zoneMax = Math.max(1, ...zoneCount.map((z) => z[1]));
+  const dots = mode === "stations" ? stations : stations.filter((s) => s.city === city);
+  const act = (a) => ({ reapprovisionner: "Réapprovisionner", delester: "Délester" }[a] || a);
+  const show = (e, title, lines = []) => {
+    const r = box.current.getBoundingClientRect();
+    setTip({ x: e.clientX - r.left, y: e.clientY - r.top, title, lines });
+  };
+  const hide = () => setTip(null);
+
+  return (
+    <>
+      <section className="card s8">
+        <div className="head">
+          <div><h2>Carte du Maroc</h2><p className="sub">Cercle : trajets terminés sur {winLabel(cur)}. Cliquez une région colorée pour filtrer le tableau de bord.</p></div>
+          <div className="mini">
+            <button className={mode === "villes" ? "on" : ""} onClick={() => setMode("villes")}>Villes</button>
+            <button className={mode === "stations" ? "on" : ""} onClick={() => setMode("stations")}>Stations</button>
+          </div>
+        </div>
+        <div className="mapbox" ref={box} onMouseLeave={hide} style={{ background: zoomed ? `color-mix(in srgb, ${CC[city]} 16%, #fff)` : undefined }}>
+          <svg viewBox={vb.join(" ")} role="img" aria-label="Carte du Maroc par régions, avec les quatre villes du réseau">
+            <g opacity={land} style={{ pointerEvents: land < 0.3 ? "none" : "auto" }}>
+            {MAROC.regions.map((r) => {
+              const c = REGION_CITY[r.id], sel = c && city === c, dim = city !== "Toutes" && !sel;
+              return (
+                <path key={r.id} d={r.d} className={"reg" + (c ? " city" : "")}
+                  fill={c ? CC[c] : "#d9e1ee"} fillOpacity={c ? (sel ? 0.32 : dim ? 0.3 : 0.85) : dim ? 0.55 : 1}
+                  stroke="#fff" strokeWidth={1.3 * k} strokeLinejoin="round"
+                  onClick={() => c && pick(c)}
+                  onMouseMove={(e) => show(e, r.name, c ? [`${nf(win[c].trips)} trajets, ${nf(win[c].ca / 1000, 1)} k MAD`, `${info[c].n} stations`] : [])} />
+              );
+            })}
+            </g>
+            {CITIES.map((c) => {
+              const sel = city === c, dim = city !== "Toutes" && !sel, L = LABEL[c];
+              const r = (6 + 11 * Math.sqrt(win[c].trips / maxTrips)) * k;
+              return (
+                <g key={c} opacity={dim ? 0.45 : 1} style={{ pointerEvents: "none" }}>
+                  {!sel && <circle cx={info[c].x} cy={info[c].y} r={r} fill={INK} fillOpacity={0.28} stroke="#fff" strokeWidth={1.4 * k} />}
+                  {!sel && <circle cx={info[c].x} cy={info[c].y} r={2.2 * k} fill={INK} />}
+                  {!sel && (() => {
+                    const lx = info[c].x + L.ox * k, ly = info[c].y + L.oy * k, end = L.ox < 0;
+                    return (
+                      <>
+                        <line x1={info[c].x + Math.sign(L.ox) * r} y1={info[c].y} x2={lx - Math.sign(L.ox) * 4 * k} y2={ly - 4 * k} stroke={INK} strokeOpacity={0.5} strokeWidth={0.9 * k} />
+                        <text x={lx} y={ly} textAnchor={end ? "end" : "start"} className="clabel" style={{ fontSize: 14 * k, strokeWidth: 3.2 * k }}>
+                          <tspan fontWeight="600">{c}</tspan>
+                          <tspan x={lx} dy={13.5 * k} className="csub2" style={{ fontSize: 12 * k }}>{nf(win[c].trips)} trajets</tspan>
+                        </text>
+                      </>
+                    );
+                  })()}
+                </g>
+              );
+            })}
+            {dots.map((s) => { const [x, y] = proj(s.lat, s.lon); return (
+              <circle key={s.id} cx={x} cy={y} r={(0.9 + s.capacity / 40) * k * (city === "Toutes" ? 1 : 2.8)} fill={CC[s.city]} fillOpacity={0.95} stroke={INK} strokeOpacity={0.65} strokeWidth={0.55 * k}
+                onMouseMove={(e) => show(e, s.id, [`${s.zone}, capacité ${s.capacity}`])} onClick={() => setCity(s.city)} />); })}
+            {alerts.filter((r) => city === "Toutes" || r.city === city).map((r) => { const [x, y] = proj(byId[r.station].lat, byId[r.station].lon); return (
+              <circle key={"a" + r.station} cx={x} cy={y} r={5 * k} fill="none" stroke={INK} strokeWidth={1.8 * k}
+                onMouseMove={(e) => show(e, r.station, [`${act(r.action)} ${r.quantite} véhicule${r.quantite > 1 ? "s" : ""}`, `priorité ${r.priorite}`])} />); })}
+          </svg>
+          <div className="maplegend">
+            {zoomed ? <span><i className="dot" style={{ background: CC[city] }} />Station ({city})</span> : <>
+              {CITIES.map((c) => <span key={c}><i style={{ background: CC[c] }} />{c}</span>)}
+              <span><i style={{ background: "#d9e1ee" }} />Autres régions</span></>}
+            <span><i className="ring" />Station à rééquilibrer</span>
+          </div>
+          {zoomed && <button className="mapback" style={{ borderColor: CC[city] }} onClick={() => setCity("Toutes")}>Retour au Maroc</button>}
+          {zoomed && land < 0.5 && (
+            <>
+              <div className="scalebar" style={{ width: scalePx, borderColor: INK }}><span>{scaleKm} km</span></div>
+              <div className="schema">Vue schématique des stations de {city}. Les coordonnées sont générées autour du centre de la ville, sans fond cartographique.</div>
+            </>
+          )}
+          {tip && <div className="maptip tip" style={{ left: tip.x + 14, top: tip.y + 14 }}><b>{tip.title}</b>{tip.lines.map((l) => <div key={l}>{l}</div>)}</div>}
+        </div>
+        <p className="note">{MAROC.attribution}. Carte hors ligne : aucune connexion Internet nécessaire.</p>
+      </section>
+
+      <section className="card s4">
+        <div className="head"><div><h2>Villes du réseau</h2><p className="sub">Fenêtre {winLabel(cur)}.</p></div></div>
+        <div className="list">
+          {CITIES.map((c) => (
+            <button key={c} className={"crow" + (city === c ? " on" : "")} onClick={() => pick(c)} aria-pressed={city === c}>
+              <span className="dotc" style={{ background: CC[c] }} />
+              <span><b className="name">{c}</b><span className="csub">{info[c].n} stations, capacité {nf(info[c].cap)}</span></span>
+              <span className="cnum"><b>{nf(win[c].trips)}</b><span className="csub">trajets</span></span>
+              <span className="cnum"><b>{nf(win[c].ca / 1000, 1)} k</b><span className="csub">MAD</span></span>
+            </button>
+          ))}
+        </div>
+        <h2 style={{ marginTop: 18 }}>Stations par type de zone{city === "Toutes" ? "" : ", " + city}</h2>
+        <div className="list" style={{ marginTop: 6 }}>
+          {zoneCount.map(([z, n]) => (
+            <div className="li zrow" key={z}>
+              <span className="name">{z}</span>
+              <div className="track"><div className="fill" style={{ width: (n / zoneMax) * 100 + "%", background: city === "Toutes" ? INK : CC[city] }} /></div>
+              <span className="num">{n}</span>
+            </div>
+          ))}
+        </div>
+        <p className="note">{Ic.truck}{alerts.length} station{alerts.length > 1 ? "s" : ""} à rééquilibrer en priorité{CITIES.some((c) => alertCount(c)) ? " : " + CITIES.filter((c) => alertCount(c)).map((c) => `${c} ${alertCount(c)}`).join(", ") : ""}.</p>
+      </section>
+    </>
   );
 }
 
@@ -215,6 +390,8 @@ export default function App() {
               <tr key={c} className={c === city ? "sel" : ""}><td>{c}</td><td className="n">{nf(r?.nb_trajets_termines)}</td><td className="n">{nf(r?.ca_mad)}</td></tr>); })}</tbody>
           </table>
         </section>
+
+        <CityMap d={d} kpi={kpi} cur={cur} city={city} setCity={setCity} winLabel={winLabel} />
 
         <section className="card s4">
           <div className="head"><div><h2>Chiffre d'affaires par zone</h2><p className="sub">{all ? "Réparti par ville" : city}, en milliers de MAD.</p></div></div>
