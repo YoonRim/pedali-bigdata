@@ -1,0 +1,7 @@
+# Fins de ligne : texte normalisé, scripts en LF (sinon "bad interpreter" sous Docker/WSL)
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.pdf binary
+*.pptx binary
+*.png binary

@@ -1,0 +1,22 @@
+{
+  "name": "pedali-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "sync": "node tools/sync-data.mjs",
+    "dev": "node tools/sync-data.mjs && vite",
+    "build": "node tools/sync-data.mjs && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.12.7",
+    "@fontsource/ibm-plex-sans": "^5.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.0"
+  }
+}

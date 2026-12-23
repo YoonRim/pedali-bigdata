@@ -1,0 +1,114 @@
+{
+  "sessions": {
+    "batches": 15,
+    "batches_avec_donnees": 15,
+    "lignes_lues": 25410,
+    "debit_entree_moy_lignes_s": 88.8,
+    "debit_traitement_moy_lignes_s": 127.5,
+    "latence_microbatch_ms_mediane": 8367,
+    "latence_microbatch_ms_p95": 31384,
+    "premier_batch_id": 0,
+    "dernier_batch_id": 14,
+    "startOffset_premier_batch": null,
+    "endOffset_dernier_batch": {
+      "trips": {
+        "2": 8304,
+        "1": 8551,
+        "0": 8555
+      }
+    },
+    "watermark_final": "2026-12-23T00:31:00.000Z"
+  },
+  "sessions_live": {
+    "batches": 14,
+    "batches_avec_donnees": 14,
+    "lignes_lues": 25410,
+    "debit_entree_moy_lignes_s": 82.0,
+    "debit_traitement_moy_lignes_s": 124.8,
+    "latence_microbatch_ms_mediane": 9848,
+    "latence_microbatch_ms_p95": 29531,
+    "premier_batch_id": 0,
+    "dernier_batch_id": 13,
+    "startOffset_premier_batch": null,
+    "endOffset_dernier_batch": {
+      "trips": {
+        "2": 8304,
+        "1": 8551,
+        "0": 8555
+      }
+    },
+    "watermark_final": null
+  },
+  "silver": {
+    "batches": 14,
+    "batches_avec_donnees": 14,
+    "lignes_lues": 25410,
+    "debit_entree_moy_lignes_s": 89.9,
+    "debit_traitement_moy_lignes_s": 127.8,
+    "latence_microbatch_ms_mediane": 9305,
+    "latence_microbatch_ms_p95": 44262,
+    "premier_batch_id": 0,
+    "dernier_batch_id": 13,
+    "startOffset_premier_batch": null,
+    "endOffset_dernier_batch": {
+      "trips": {
+        "2": 8304,
+        "1": 8551,
+        "0": 8555
+      }
+    },
+    "watermark_final": "2026-12-23T00:31:00.000Z"
+  },
+  "rates": {
+    "batches": 5,
+    "batches_avec_donnees": 5,
+    "lignes_lues": 24992,
+    "debit_entree_moy_lignes_s": 118.2,
+    "debit_traitement_moy_lignes_s": 177.0,
+    "latence_microbatch_ms_mediane": 27994,
+    "latence_microbatch_ms_p95": 67415,
+    "premier_batch_id": 0,
+    "dernier_batch_id": 4,
+    "startOffset_premier_batch": null,
+    "endOffset_dernier_batch": {
+      "trips": {
+        "2": 8167,
+        "1": 8403,
+        "0": 8422
+      }
+    },
+    "watermark_final": "2026-12-23T00:26:56.000Z"
+  },
+  "kpi": {
+    "batches": 5,
+    "batches_avec_donnees": 5,
+    "lignes_lues": 24994,
+    "debit_entree_moy_lignes_s": 116.4,
+    "debit_traitement_moy_lignes_s": 177.2,
+    "latence_microbatch_ms_mediane": 28437,
+    "latence_microbatch_ms_p95": 67104,
+    "premier_batch_id": 0,
+    "dernier_batch_id": 4,
+    "startOffset_premier_batch": null,
+    "endOffset_dernier_batch": {
+      "trips": {
+        "2": 8172,
+        "1": 8402,
+        "0": 8420
+      }
+    },
+    "watermark_final": "2026-12-23T00:26:56.000Z"
+  },
+  "reprise": {
+    "checkpoint_avant": null,
+    "checkpoint_apres": {
+      "trips": {
+        "2": 8304,
+        "1": 8551,
+        "0": 8555
+      }
+    },
+    "startOffset_premier_batch": null
+  },
+  "_mode": "cluster"
+}

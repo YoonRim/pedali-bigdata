@@ -1,0 +1,151 @@
+# Pedali.ma - Plateforme Big Data (Projet Ecosysteme Big Data 2 - EMSI)
+# Rim BRIDILA & Abdellah ELOUALI
+name: pedali
+
+x-spark-image: &spark-image
+  build:
+    context: .
+    dockerfile: Dockerfile.spark
+  image: pedali/spark:3.5.3
+
+services:
+  # ---------------------------------------------------------------- Kafka (KRaft)
+  kafka:
+    image: apache/kafka:3.7.0
+    container_name: kafka
+    ports:
+      - "29092:29092"          # accès depuis la machine hôte (producer.py)
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 3
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  # Création du topic "trips" (3 partitions) puis arrêt du conteneur
+  kafka-init:
+    image: apache/kafka:3.7.0
+    container_name: kafka-init
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 \
+          --create --if-not-exists --topic trips --partitions 3 --replication-factor 1
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --describe --topic trips
+    restart: "no"
+
+  # ---------------------------------------------------------------- MinIO (S3)
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"            # API S3
+      - "9001:9001"            # Console web
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin123
+    volumes:
+      - minio-data:/data
+
+  # Création du bucket "lake" et de l'arborescence Bronze/Silver/Gold
+  minio-init:
+    image: minio/mc:latest
+    container_name: minio-init
+    depends_on:
+      - minio
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        until mc alias set local http://minio:9000 minioadmin minioadmin123; do
+          echo "MinIO pas encore prêt, nouvelle tentative..."; sleep 2;
+        done
+        mc mb --ignore-existing local/lake
+        for p in bronze/trips_raw bronze/history silver/trips_clean silver/trips_history \
+                 gold/kpi_city_10min gold/graph_analysis checkpoints; do
+          echo "" | mc pipe local/lake/$$p/.keep
+        done
+        mc ls --recursive local/lake/
+    restart: "no"
+
+  # ---------------------------------------------------------------- Spark standalone
+  spark-master:
+    <<: *spark-image
+    container_name: spark-master
+    hostname: spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master",
+              "--host", "spark-master", "--port", "7077", "--webui-port", "8080"]
+    ports:
+      - "8080:8080"            # Spark Master UI
+      - "7077:7077"
+
+  spark-worker-1:
+    <<: *spark-image
+    container_name: spark-worker-1
+    hostname: spark-worker-1
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
+              "--webui-port", "8081", "spark://spark-master:7077"]
+    environment:
+      SPARK_WORKER_CORES: 2
+      SPARK_WORKER_MEMORY: 2g
+      SPARK_WORKER_DIR: /tmp/spark-work
+    depends_on: [spark-master]
+    ports:
+      - "8081:8081"
+
+  spark-worker-2:
+    <<: *spark-image
+    container_name: spark-worker-2
+    hostname: spark-worker-2
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
+              "--webui-port", "8082", "spark://spark-master:7077"]
+    environment:
+      SPARK_WORKER_CORES: 2
+      SPARK_WORKER_MEMORY: 2g
+      SPARK_WORKER_DIR: /tmp/spark-work
+    depends_on: [spark-master]
+    ports:
+      - "8082:8081"
+
+  # ---------------------------------------------------------------- Jupyter + PySpark (Driver)
+  jupyter:
+    <<: *spark-image
+    container_name: jupyter
+    hostname: jupyter
+    working_dir: /workspace
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root",
+              "--ServerApp.token=", "--ServerApp.password=", "--notebook-dir=/workspace"]
+    ports:
+      - "8888:8888"            # JupyterLab
+      - "4040:4040"            # Spark UI de l'application (Driver)
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+    volumes:
+      - ./notebooks:/workspace/notebooks
+      - ./data:/workspace/data
+      - ./producer:/workspace/producer
+      - ./graphx:/workspace/graphx
+      - ./outputs:/workspace/outputs
+    depends_on: [spark-master, minio, kafka]
+
+volumes:
+  kafka-data:
+  minio-data:

@@ -1,0 +1,305 @@
+{
+  "graph_check": [
+    {
+      "ville": "Casablanca",
+      "sommets": 160,
+      "aretes": 4338,
+      "trajets": 6682
+    },
+    {
+      "ville": "Marrakech",
+      "sommets": 90,
+      "aretes": 1741,
+      "trajets": 3197
+    },
+    {
+      "ville": "Rabat",
+      "sommets": 100,
+      "aretes": 2189,
+      "trajets": 3743
+    },
+    {
+      "ville": "Tanger",
+      "sommets": 50,
+      "aretes": 768,
+      "trajets": 1500
+    }
+  ],
+  "exemples": {
+    "aller_retour": [
+      {
+        "a": "S-RAB-044",
+        "b": "S-RAB-073",
+        "city": "Rabat",
+        "trips_ab": 98,
+        "trips_ba": 86
+      },
+      {
+        "a": "S-CAS-050",
+        "b": "S-CAS-084",
+        "city": "Casablanca",
+        "trips_ab": 93,
+        "trips_ba": 77
+      },
+      {
+        "a": "S-RAB-048",
+        "b": "S-RAB-087",
+        "city": "Rabat",
+        "trips_ab": 78,
+        "trips_ba": 92
+      }
+    ],
+    "boucle3": [
+      {
+        "a": "S-MAR-002",
+        "b": "S-MAR-055",
+        "c": "S-MAR-023",
+        "city": "Marrakech",
+        "t1": 111,
+        "t2": 111,
+        "t3": 111,
+        "min_trips": 111
+      },
+      {
+        "a": "S-TAN-014",
+        "b": "S-TAN-043",
+        "c": "S-TAN-048",
+        "city": "Tanger",
+        "t1": 11,
+        "t2": 9,
+        "t3": 7,
+        "min_trips": 7
+      },
+      {
+        "a": "S-TAN-001",
+        "b": "S-TAN-043",
+        "c": "S-TAN-014",
+        "city": "Tanger",
+        "t1": 7,
+        "t2": 8,
+        "t3": 8,
+        "min_trips": 7
+      }
+    ],
+    "pendulaire": [
+      {
+        "residence": "S-RAB-073",
+        "travail": "S-RAB-044",
+        "city": "Rabat",
+        "trips_matin": 81,
+        "trips_soir": 97
+      },
+      {
+        "residence": "S-RAB-048",
+        "travail": "S-RAB-087",
+        "city": "Rabat",
+        "trips_matin": 74,
+        "trips_soir": 92
+      },
+      {
+        "residence": "S-CAS-084",
+        "travail": "S-CAS-050",
+        "city": "Casablanca",
+        "trips_matin": 70,
+        "trips_soir": 93
+      }
+    ],
+    "corridors": [
+      {
+        "src": "S-MAR-023",
+        "dst": "S-MAR-002",
+        "city": "Marrakech",
+        "nb_trips": 111,
+        "avg_duration_s": 608.9,
+        "avg_distance_km": 2.63
+      },
+      {
+        "src": "S-MAR-002",
+        "dst": "S-MAR-055",
+        "city": "Marrakech",
+        "nb_trips": 111,
+        "avg_duration_s": 612.7,
+        "avg_distance_km": 2.61
+      },
+      {
+        "src": "S-MAR-055",
+        "dst": "S-MAR-023",
+        "city": "Marrakech",
+        "nb_trips": 111,
+        "avg_duration_s": 616.5,
+        "avg_distance_km": 2.77
+      },
+      {
+        "src": "S-RAB-044",
+        "dst": "S-RAB-073",
+        "city": "Rabat",
+        "nb_trips": 98,
+        "avg_duration_s": 1584.5,
+        "avg_distance_km": 6.88
+      },
+      {
+        "src": "S-MAR-076",
+        "dst": "S-MAR-088",
+        "city": "Marrakech",
+        "nb_trips": 95,
+        "avg_duration_s": 1545.5,
+        "avg_distance_km": 6.65
+      }
+    ]
+  },
+  "reco_structurelle": [
+    {
+      "city": "Casablanca",
+      "scope": "all",
+      "station": "S-CAS-042",
+      "action": "reapprovisionner",
+      "ratio": -1.214,
+      "quantite": 25,
+      "pagerank": 0.151,
+      "priorite": "haute"
+    },
+    {
+      "city": "Marrakech",
+      "scope": "all",
+      "station": "S-MAR-061",
+      "action": "reapprovisionner",
+      "ratio": -0.264,
+      "quantite": 3,
+      "pagerank": 1.189,
+      "priorite": "normale"
+    },
+    {
+      "city": "Casablanca",
+      "scope": "all",
+      "station": "S-CAS-114",
+      "action": "reapprovisionner",
+      "ratio": -0.164,
+      "quantite": 2,
+      "pagerank": 1.601,
+      "priorite": "haute"
+    },
+    {
+      "city": "Rabat",
+      "scope": "all",
+      "station": "S-RAB-087",
+      "action": "reapprovisionner",
+      "ratio": -0.15,
+      "quantite": 2,
+      "pagerank": 2.029,
+      "priorite": "haute"
+    },
+    {
+      "city": "Casablanca",
+      "scope": "all",
+      "station": "S-CAS-012",
+      "action": "delester",
+      "ratio": 0.386,
+      "quantite": 4,
+      "pagerank": 3.324,
+      "priorite": "haute"
+    }
+  ],
+  "camions_structurels": [
+    {
+      "city": "Casablanca",
+      "scope": "all",
+      "source": "S-CAS-012",
+      "cible": "S-CAS-042",
+      "quantite": 3,
+      "motif": "station en surplus la plus proche (2.5 km)"
+    },
+    {
+      "city": "Casablanca",
+      "scope": "all",
+      "source": "DEPOT",
+      "cible": "S-CAS-042",
+      "quantite": 22,
+      "motif": "aucune station en surplus exploitable dans la ville : approvisionnement depuis le dépôt"
+    },
+    {
+      "city": "Casablanca",
+      "scope": "all",
+      "source": "DEPOT",
+      "cible": "S-CAS-114",
+      "quantite": 2,
+      "motif": "aucune station en surplus exploitable dans la ville : approvisionnement depuis le dépôt"
+    },
+    {
+      "city": "Marrakech",
+      "scope": "all",
+      "source": "DEPOT",
+      "cible": "S-MAR-061",
+      "quantite": 3,
+      "motif": "aucune station en surplus exploitable dans la ville : approvisionnement depuis le dépôt"
+    },
+    {
+      "city": "Rabat",
+      "scope": "all",
+      "source": "DEPOT",
+      "cible": "S-RAB-087",
+      "quantite": 2,
+      "motif": "aucune station en surplus exploitable dans la ville : approvisionnement depuis le dépôt"
+    }
+  ],
+  "reco_pointe": {
+    "matin": 15,
+    "soir": 16
+  },
+  "graphframes": true,
+  "sommets": 400,
+  "orphelines": 0,
+  "boucles": 186,
+  "jours": 14,
+  "allers_retours": 29,
+  "boucles_3": 8,
+  "pendulaires": 20,
+  "corridors": 43,
+  "stations_a_reequilibrer": 36,
+  "camions": 41,
+  "timings": {
+    "gf_find_roundtrip": 0.533,
+    "gf_find_loop3": 0.476,
+    "gf_degrees": 2.773,
+    "gf_pagerank": 9.719,
+    "gf_connected_components": 12.872
+  },
+  "scenarios": [
+    {
+      "scenario": "station qui se vide",
+      "cible": "S-CAS-042",
+      "ok": true,
+      "detail": "solde net/jour = -24.286, ratio capacité = -1.2143 (seuil -0.15)"
+    },
+    {
+      "scenario": "boucle touristique Marrakech",
+      "cible": "S-MAR-002 -> S-MAR-055 -> S-MAR-023",
+      "ok": true,
+      "detail": "boucle de 3 trouvée : ('S-MAR-002', 'S-MAR-055', 'S-MAR-023')"
+    },
+    {
+      "scenario": "flux pendulaires (matin)",
+      "cible": "20 corridors",
+      "ok": true,
+      "detail": "20/20 corridors résidentiel->affaires retrouvés (>= 20 trajets)"
+    },
+    {
+      "scenario": "flux pendulaires (soir)",
+      "cible": "20 corridors",
+      "ok": true,
+      "detail": "20/20 corridors affaires->résidentiel retrouvés"
+    },
+    {
+      "scenario": "véhicule à pannes répétées",
+      "cible": "V-SC-0666",
+      "ok": true,
+      "detail": "top pannes : [('V-SC-0666', 142), ('V-EB-0551', 3)]"
+    }
+  ],
+  "seuils": {
+    "theta_day": 0.15,
+    "theta_period": 0.3,
+    "corridor_min": 20,
+    "min_motif_trips": 5
+  },
+  "_mode": "cluster"
+}

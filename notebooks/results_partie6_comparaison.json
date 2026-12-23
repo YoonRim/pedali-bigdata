@@ -1,0 +1,169 @@
+{
+  "ville": "Marrakech",
+  "moteur_dataframe": "df",
+  "degres_in_degree_identiques_pct": 100.0,
+  "degres_out_degree_identiques_pct": 100.0,
+  "degres_trips_in_identiques_pct": 100.0,
+  "degres_trips_out_identiques_pct": 100.0,
+  "pagerank_graphx_vs_oracle": {
+    "ecart_max": 1.9984014443252818e-15,
+    "spearman": 1.0,
+    "top10_communs": 10
+  },
+  "pagerank_graphx_vs_df": {
+    "ecart_max": 1.7763568394002505e-15,
+    "spearman": 1.0,
+    "top10_communs": 10
+  },
+  "timings": [
+    {
+      "moteur": "graphx",
+      "etape": "gx_degrees",
+      "value": 0.241
+    },
+    {
+      "moteur": "graphx",
+      "etape": "gx_pagerank",
+      "value": 1.721
+    },
+    {
+      "moteur": "graphx",
+      "etape": "gx_pagerank_convergence",
+      "value": 5.599
+    },
+    {
+      "moteur": "graphx",
+      "etape": "gx_connected_components",
+      "value": 0.349
+    },
+    {
+      "moteur": "graphx",
+      "etape": "gx_shortest_paths",
+      "value": 0.367
+    }
+  ],
+  "top3_pagerank_graphx": [
+    {
+      "ville": "Casablanca",
+      "rang": 1,
+      "station": "S-CAS-060",
+      "zone": "centre d'affaires",
+      "pagerank": 3.336
+    },
+    {
+      "ville": "Casablanca",
+      "rang": 2,
+      "station": "S-CAS-012",
+      "zone": "gare",
+      "pagerank": 3.324
+    },
+    {
+      "ville": "Casablanca",
+      "rang": 3,
+      "station": "S-CAS-059",
+      "zone": "tourisme",
+      "pagerank": 2.926
+    },
+    {
+      "ville": "Marrakech",
+      "rang": 1,
+      "station": "S-MAR-007",
+      "zone": "tourisme",
+      "pagerank": 2.157
+    },
+    {
+      "ville": "Marrakech",
+      "rang": 2,
+      "station": "S-MAR-080",
+      "zone": "centre d'affaires",
+      "pagerank": 2.004
+    },
+    {
+      "ville": "Marrakech",
+      "rang": 3,
+      "station": "S-MAR-085",
+      "zone": "tourisme",
+      "pagerank": 1.909
+    },
+    {
+      "ville": "Rabat",
+      "rang": 1,
+      "station": "S-RAB-091",
+      "zone": "gare",
+      "pagerank": 3.436
+    },
+    {
+      "ville": "Rabat",
+      "rang": 2,
+      "station": "S-RAB-001",
+      "zone": "gare",
+      "pagerank": 2.429
+    },
+    {
+      "ville": "Rabat",
+      "rang": 3,
+      "station": "S-RAB-069",
+      "zone": "centre d'affaires",
+      "pagerank": 2.262
+    },
+    {
+      "ville": "Tanger",
+      "rang": 1,
+      "station": "S-TAN-043",
+      "zone": "centre d'affaires",
+      "pagerank": 2.662
+    },
+    {
+      "ville": "Tanger",
+      "rang": 2,
+      "station": "S-TAN-014",
+      "zone": "centre d'affaires",
+      "pagerank": 2.167
+    },
+    {
+      "ville": "Tanger",
+      "rang": 3,
+      "station": "S-TAN-048",
+      "zone": "centre d'affaires",
+      "pagerank": 2.102
+    }
+  ],
+  "pagerank_le_plus_bas": [
+    {
+      "station": "S-CAS-042",
+      "ville": "Casablanca",
+      "pagerank": 0.151
+    },
+    {
+      "station": "S-MAR-084",
+      "ville": "Marrakech",
+      "pagerank": 0.255
+    },
+    {
+      "station": "S-CAS-070",
+      "ville": "Casablanca",
+      "pagerank": 0.272
+    }
+  ],
+  "composantes_par_ville": {
+    "Casablanca": 1,
+    "Marrakech": 1,
+    "Rabat": 1,
+    "Tanger": 1
+  },
+  "plus_courts_chemins": [
+    {
+      "gare": "S-CAS-001",
+      "stations_atteignant": 160,
+      "distance_moyenne": 1.79,
+      "distance_max": 3
+    },
+    {
+      "gare": "S-RAB-001",
+      "stations_atteignant": 100,
+      "distance_moyenne": 1.41,
+      "distance_max": 2
+    }
+  ],
+  "_mode": "local[2] (exécution de référence)"
+}

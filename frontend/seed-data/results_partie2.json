@@ -1,0 +1,117 @@
+{
+  "revenue_by_city": [
+    [
+      "Casablanca",
+      249893.09
+    ],
+    [
+      "Marrakech",
+      111443.12
+    ],
+    [
+      "Rabat",
+      137485.02
+    ],
+    [
+      "Tanger",
+      55257.21
+    ]
+  ],
+  "revenue_rdd_s": 0.18,
+  "stages_revenue": [
+    4,
+    5
+  ],
+  "avg_duration": [
+    [
+      "Casablanca",
+      "BIKE",
+      1613.2
+    ],
+    [
+      "Casablanca",
+      "EBIKE",
+      1622.9
+    ],
+    [
+      "Casablanca",
+      "SCOOTER",
+      1596.1
+    ],
+    [
+      "Marrakech",
+      "BIKE",
+      1471.7
+    ],
+    [
+      "Marrakech",
+      "EBIKE",
+      1481.7
+    ],
+    [
+      "Marrakech",
+      "SCOOTER",
+      1476.5
+    ],
+    [
+      "Rabat",
+      "BIKE",
+      1591.5
+    ],
+    [
+      "Rabat",
+      "EBIKE",
+      1536.6
+    ],
+    [
+      "Rabat",
+      "SCOOTER",
+      1601.5
+    ],
+    [
+      "Tanger",
+      "BIKE",
+      1617.4
+    ],
+    [
+      "Tanger",
+      "EBIKE",
+      1587.8
+    ],
+    [
+      "Tanger",
+      "SCOOTER",
+      1544.2
+    ]
+  ],
+  "avg_rdd_s": 0.163,
+  "stages_avg": [
+    10,
+    11
+  ],
+  "top5_start_stations": [
+    [
+      "S-CAS-042",
+      346
+    ],
+    [
+      "S-CAS-060",
+      208
+    ],
+    [
+      "S-RAB-087",
+      192
+    ],
+    [
+      "S-CAS-065",
+      181
+    ],
+    [
+      "S-RAB-091",
+      177
+    ]
+  ],
+  "ended_events": 15618,
+  "ended_distinct_trips": 15308,
+  "_mode": "cluster"
+}

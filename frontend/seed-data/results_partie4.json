@@ -1,0 +1,122 @@
+{
+  "console_raw": {
+    "batches": 19,
+    "batches_avec_donnees": 19,
+    "lignes_lues": 4950,
+    "debit_entree_moy_lignes_s": 19.3,
+    "debit_traitement_moy_lignes_s": 254.0,
+    "latence_microbatch_ms_mediane": 726,
+    "latence_microbatch_ms_p95": 9834,
+    "premier_batch_id": 0,
+    "dernier_batch_id": 18,
+    "startOffset_premier_batch": null,
+    "endOffset_dernier_batch": {
+      "trips": {
+        "2": 1613,
+        "1": 1612,
+        "0": 1725
+      }
+    },
+    "watermark_final": null
+  },
+  "bronze_raw": {
+    "batches": 19,
+    "batches_avec_donnees": 19,
+    "lignes_lues": 4950,
+    "debit_entree_moy_lignes_s": 19.3,
+    "debit_traitement_moy_lignes_s": 216.8,
+    "latence_microbatch_ms_mediane": 912,
+    "latence_microbatch_ms_p95": 10579,
+    "premier_batch_id": 0,
+    "dernier_batch_id": 18,
+    "startOffset_premier_batch": null,
+    "endOffset_dernier_batch": {
+      "trips": {
+        "2": 1613,
+        "1": 1612,
+        "0": 1725
+      }
+    },
+    "watermark_final": null
+  },
+  "late_monitor": {
+    "batches": 19,
+    "batches_avec_donnees": 19,
+    "lignes_lues": 4950,
+    "debit_entree_moy_lignes_s": 19.4,
+    "debit_traitement_moy_lignes_s": 190.3,
+    "latence_microbatch_ms_mediane": 967,
+    "latence_microbatch_ms_p95": 10215,
+    "premier_batch_id": 0,
+    "dernier_batch_id": 18,
+    "startOffset_premier_batch": null,
+    "endOffset_dernier_batch": {
+      "trips": {
+        "2": 1613,
+        "1": 1612,
+        "0": 1725
+      }
+    },
+    "watermark_final": null
+  },
+  "window_watermark": {
+    "batches": 18,
+    "batches_avec_donnees": 18,
+    "lignes_lues": 4950,
+    "debit_entree_moy_lignes_s": 19.3,
+    "debit_traitement_moy_lignes_s": 89.0,
+    "latence_microbatch_ms_mediane": 2212,
+    "latence_microbatch_ms_p95": 15479,
+    "premier_batch_id": 0,
+    "dernier_batch_id": 17,
+    "startOffset_premier_batch": null,
+    "endOffset_dernier_batch": {
+      "trips": {
+        "2": 1613,
+        "1": 1612,
+        "0": 1725
+      }
+    },
+    "watermark_final": "2026-12-23T00:14:19.000Z"
+  },
+  "counts_city_status": {
+    "batches": 18,
+    "batches_avec_donnees": 18,
+    "lignes_lues": 4950,
+    "debit_entree_moy_lignes_s": 19.3,
+    "debit_traitement_moy_lignes_s": 72.3,
+    "latence_microbatch_ms_mediane": 2767,
+    "latence_microbatch_ms_p95": 22914,
+    "premier_batch_id": 0,
+    "dernier_batch_id": 17,
+    "startOffset_premier_batch": null,
+    "endOffset_dernier_batch": {
+      "trips": {
+        "2": 1613,
+        "1": 1612,
+        "0": 1725
+      }
+    },
+    "watermark_final": null
+  },
+  "watermark_evenements_en_retard": {
+    "acceptes_en_retard": 141,
+    "ignores": 30,
+    "exemples": [
+      "[WATERMARK] batch 0 | T-LATE-0002 ENDED Casablanca event_time=00:16:07 | max event_time vu=- | retard 0.0 min | fenêtre [00:10:00, 00:20:00) encore ouverte (fin > watermark -) -> ACCEPTE, la fenêtre est mise à jour",
+      "[WATERMARK] batch 0 | T-LATE-0001 ENDED Casablanca event_time=00:05:48 | max event_time vu=- | retard 0.0 min | fenêtre [00:00:00, 00:10:00) encore ouverte (fin > watermark -) -> ACCEPTE, la fenêtre est mise à jour",
+      "[WATERMARK] batch 1 | T-00000681 RESERVED Casablanca event_time=00:07:53 | max event_time vu=00:21:37 | retard 13.7 min | fenêtre [00:00:00, 00:10:00) déjà fermée (fin 00:10:00 <= watermark 00:11:37) -> IGNORE",
+      "[WATERMARK] batch 1 | T-LATE-0003 ENDED Casablanca event_time=23:56:46 | max event_time vu=00:21:37 | retard 24.9 min | fenêtre [23:50:00, 00:00:00) déjà fermée (fin 00:00:00 <= watermark 00:11:37) -> IGNORE",
+      "[WATERMARK] batch 4 | T-LATE-0004 ENDED Casablanca event_time=00:07:06 | max event_time vu=00:22:00 | retard 14.9 min | fenêtre [00:00:00, 00:10:00) déjà fermée (fin 00:10:00 <= watermark 00:12:00) -> IGNORE",
+      "[WATERMARK] batch 6 | T-LATE-0005 ENDED Casablanca event_time=00:17:25 | max event_time vu=00:22:19 | retard 4.9 min | fenêtre [00:10:00, 00:20:00) encore ouverte (fin > watermark 00:12:19) -> ACCEPTE, la fenêtre est mise à jour",
+      "[WATERMARK] batch 8 | T-LATE-0006 ENDED Casablanca event_time=23:57:44 | max event_time vu=00:22:39 | retard 24.9 min | fenêtre [23:50:00, 00:00:00) déjà fermée (fin 00:00:00 <= watermark 00:12:39) -> IGNORE",
+      "[WATERMARK] batch 10 | T-LATE-0007 ENDED Casablanca event_time=00:08:04 | max event_time vu=00:22:59 | retard 14.9 min | fenêtre [00:00:00, 00:10:00) déjà fermée (fin 00:10:00 <= watermark 00:12:59) -> IGNORE",
+      "[WATERMARK] batch 12 | T-LATE-0008 ENDED Casablanca event_time=00:18:24 | max event_time vu=00:23:19 | retard 4.9 min | fenêtre [00:10:00, 00:20:00) encore ouverte (fin > watermark 00:13:19) -> ACCEPTE, la fenêtre est mise à jour",
+      "[WATERMARK] batch 14 | T-LATE-0009 ENDED Casablanca event_time=23:58:43 | max event_time vu=00:23:39 | retard 24.9 min | fenêtre [23:50:00, 00:00:00) déjà fermée (fin 00:00:00 <= watermark 00:13:39) -> IGNORE",
+      "[WATERMARK] batch 16 | T-LATE-0010 ENDED Casablanca event_time=00:09:03 | max event_time vu=00:23:59 | retard 14.9 min | fenêtre [00:00:00, 00:10:00) déjà fermée (fin 00:10:00 <= watermark 00:13:59) -> IGNORE",
+      "[WATERMARK] batch 18 | T-LATE-0011 ENDED Casablanca event_time=00:19:22 | max event_time vu=00:24:19 | retard 5.0 min | fenêtre [00:10:00, 00:20:00) encore ouverte (fin > watermark 00:14:19) -> ACCEPTE, la fenêtre est mise à jour"
+    ]
+  },
+  "bronze_fichiers_json": 57,
+  "_mode": "cluster"
+}

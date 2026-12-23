@@ -1,0 +1,716 @@
+\documentclass[11pt,a4paper,twoside=false]{report}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}[Scale=0.95]
+\usepackage{polyglossia}
+\setmainlanguage{french}
+\usepackage[a4paper,margin=2.6cm,top=2.8cm,bottom=2.8cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{enumitem}
+\usepackage[nobottomtitles*]{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage{setspace}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,urlcolor=teal!60!black,citecolor=teal!60!black]{hyperref}
+
+\definecolor{navy}{HTML}{1F2A44}
+\definecolor{teal}{HTML}{0E7C66}
+\definecolor{tealbg}{HTML}{E6F4F0}
+\definecolor{gris}{HTML}{6B7280}
+\definecolor{todo}{HTML}{FFF1D6}
+\definecolor{todoborder}{HTML}{D98E04}
+
+% ----------- Informations à adapter -----------
+\newcommand{\encadrant}{Pr. [Nom de l'enseignant]}
+\newcommand{\encadrantrole}{Responsable du module \'Ecosyst\`eme Big Data 2}
+% ----------------------------------------------
+
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\addto\captionsfrench{\def\figurename{Figure}\def\tablename{Tableau}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.2em}
+\setlist{itemsep=2pt,topsep=3pt}
+\captionsetup{font=small,labelfont=sc,labelsep=endash}
+\captionsetup[table]{position=top}
+
+% chapitres
+\titleformat{\chapter}[display]
+ {\normalfont}
+ {\vspace{-1.2em}\filright\Large\bfseries\color{teal}\hfill\chaptertitlename\ \thechapter}
+ {0.6em}
+ {\titlerule[0.6pt]\vspace{0.9em}\huge\bfseries\color{navy}}
+ [\vspace{0.7em}{\color{teal}\titlerule[0.6pt]}]
+\titlespacing*{\chapter}{0pt}{20pt}{24pt}
+\titleformat{name=\chapter,numberless}[display]{\normalfont}{}{0pt}
+ {\titlerule[0.6pt]\vspace{0.9em}\huge\bfseries\color{navy}}
+ [\vspace{0.7em}{\color{teal}\titlerule[0.6pt]}]
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{teal}}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+% en-têtes
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\color{gris}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\bfseries Pedali \textperiodcentered{} EMSI 5IASD}
+\fancyfoot[C]{\small\bfseries\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\bfseries\thepage}}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+
+\newcommand{\frontsec}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{}}
+
+% à relever
+\newcommand{\arel}{\cellcolor{todo}\textit{\small à relever}}
+\newcommand{\todobox}[1]{\par\medskip\noindent\fcolorbox{todoborder}{todo}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{À compléter avec vos mesures. }#1}}\par\medskip}
+
+% capture à insérer
+\newcommand{\capture}[2]{%
+ \begin{figure}[H]\centering
+ \fcolorbox{gris}{white}{\parbox[c][3.6cm][c]{0.9\linewidth}{\centering\small\color{gris}\textbf{Capture à insérer}\\[2pt]#2}}
+ \caption{#1}\end{figure}}
+
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,rulecolor=\color{gris!50},
+ backgroundcolor=\color{gray!6},keywordstyle=\color{teal}\bfseries,columns=fullflexible,
+ showstringspaces=false,xleftmargin=0.5em,xrightmargin=0.5em,literate={é}{{\'e}}1 {è}{{\`e}}1 {à}{{\`a}}1 {ê}{{\^e}}1 {É}{{\'E}}1 {ç}{{\c c}}1 {→}{{$\rightarrow$}}1}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\begin{document}
+\pagenumbering{gobble}
+%=====================================================  COUVERTURE
+\begin{titlepage}
+\newgeometry{margin=2.6cm}
+\noindent\begin{minipage}[t]{0.18\linewidth}\vspace{0pt}\includegraphics[width=2.0cm]{assets/emsi_logo.png}\end{minipage}%
+\hfill\begin{minipage}[t]{0.78\linewidth}\vspace{4pt}\raggedleft
+{\bfseries\color{navy}\'Ecole Marocaine des Sciences de l'Ing\'enieur}\\
+{\bfseries\color{navy}EMSI Rabat}\\[2pt]
+{\small\color{gris}D\'epartement IA \& Data Science}\end{minipage}
+\vspace{1.0cm}
+
+\begin{center}
+{\bfseries\color{navy}\large RAPPORT DE PROJET ACAD\'EMIQUE -- MODULE \'ECOSYST\`EME BIG DATA 2}\\[10pt]
+{\bfseries\color{navy}Fili\`ere : Ing\'enierie en Intelligence Artificielle \& Data Science (5IASD)}\\[22pt]
+{\color{navy}\rule{\linewidth}{1pt}}\\[18pt]
+{\bfseries\color{teal}\fontsize{20}{25}\selectfont Pedali : Conception et D\'eploiement d'une Plateforme Big Data Temps R\'eel pour la Mobilit\'e Partag\'ee\par}
+\vspace{10pt}
+{\large\bfseries\itshape\color{navy} Architecture Kafka -- Spark -- MinIO (Bronze/Silver/Gold), Structured Streaming exactly-once, Delta Lake et Analyse de Graphes GraphX/GraphFrames\par}
+\vspace{10pt}
+{\color{navy}\rule{\linewidth}{1pt}}\\[14pt]
+{\bfseries\color{navy} Cadre d'Application : Service de v\'elos et trottinettes en libre-service Pedali.ma}\\[4pt]
+{\small\color{gris}Stations de Casablanca, Rabat, Marrakech et Tanger -- \'ev\'enements de trajets publi\'es dans Apache Kafka}
+\end{center}
+\vfill
+\noindent\begin{minipage}[t]{0.46\linewidth}
+{\bfseries\color{navy}R\'ealis\'e par :}\\[10pt]
+{\bfseries\color{navy}Rim BRIDILA}\\{\small\color{gris}\'El\`eve-Ing\'enieure en 5$^{\text{\`eme}}$ Ann\'ee}\\{\small\color{gris}Fili\`ere IA \& Data Science (5IASD)}\\[8pt]
+{\bfseries\color{navy}Abdellah ELOUALI}\\{\small\color{gris}\'El\`eve-Ing\'enieur en 5$^{\text{\`eme}}$ Ann\'ee}\\{\small\color{gris}Fili\`ere IA \& Data Science (5IASD)}
+\end{minipage}
+\vspace{0.6cm}
+\begin{center}{\color{navy}\rule{5.5cm}{0.6pt}}\\[8pt]{\bfseries\color{navy}Ann\'ee Universitaire : 2026 -- 2027}\end{center}
+\restoregeometry
+\end{titlepage}
+
+%=====================================================  PRELIMINAIRES
+\pagenumbering{roman}\setcounter{page}{1}
+
+\frontsec{Remerciements}
+Nous tenons \`a exprimer notre profonde reconnaissance \`a toutes les personnes qui ont contribu\'e \`a l'aboutissement de ce projet d'ing\'enierie dans le cadre du module \textbf{\'Ecosyst\`eme Big Data 2}.
+
+Nos plus vifs remerciements vont \`a notre enseignant du module, pour la qualit\'e de son enseignement, la clart\'e du cahier des charges et ses orientations m\'ethodologiques tout au long du projet.
+
+Nous remercions \'egalement la direction de l'\textbf{\'Ecole Marocaine des Sciences de l'Ing\'enieur (EMSI Rabat)} et le corps professoral du d\'epartement \textbf{Intelligence Artificielle \& Data Science}, pour la rigueur de la formation dispens\'ee.
+
+Nous remercions les membres du jury qui examineront ce travail, pour le temps consacr\'e \`a la lecture de ce rapport et pour la pertinence de leurs remarques.
+
+Enfin, nous d\'edions ce travail \`a nos familles et \`a nos proches pour leur soutien constant et leurs encouragements.
+
+\frontsec{R\'esum\'e}
+La mobilit\'e partag\'ee g\'en\`ere un flux continu d'\'ev\'enements (r\'eservation, d\'everrouillage, fin de trajet, annulation, signalement de panne) que la base transactionnelle ne peut pas analyser sans \^etre surcharg\'ee. Ce rapport pr\'esente la conception et la r\'ealisation de la plateforme \textbf{Pedali}, une cha\^ine analytique distribu\'ee pour un service fictif de v\'elos et trottinettes pr\'esent \`a Casablanca, Rabat, Marrakech et Tanger.
+
+La plateforme repose sur \textbf{Apache Kafka} pour la collecte, \textbf{Apache Spark} (RDD, DataFrames, Structured Streaming) pour le traitement distribu\'e, et un lac de donn\'ees \textbf{MinIO} organis\'e en couches \textbf{Bronze, Silver et Gold}. Un cluster Spark standalone (1 Master, 2 Workers) est orchestr\'e par \textbf{Docker Compose}. Le traitement batch compare les mod\`eles RDD et DataFrame (plans \texttt{explain}, jointure \textit{broadcast} contre \textit{sort-merge}, co\^ut des UDF). Le pipeline de production applique un \textit{watermark} de 10 minutes, des fen\^etres \textit{tumbling}, \textit{sliding} et \textit{session}, une d\'eduplication, des \'ecritures idempotentes dans \textbf{Delta Lake} (\texttt{MERGE}) et une reprise exacte apr\`es arr\^et gr\^ace aux points de contr\^ole.
+
+Enfin, le r\'eseau stations--trajets est mod\'elis\'e comme un graphe orient\'e pond\'er\'e (400 sommets, 4 villes) et analys\'e avec \textbf{GraphFrames} (motifs, soldes nets, rapports aller-retour/boucle) puis avec \textbf{GraphX} en Scala (PageRank, composantes connexes, plus courts chemins). Les r\'esultats de GraphX sont recoup\'es avec une impl\'ementation ind\'ependante en DataFrames et NumPy (degr\'es identiques \`a 100\,\%, \'ecart de PageRank inf\'erieur \`a $10^{-14}$), et l'ensemble aboutit \`a une liste motiv\'ee de stations \`a r\'e\'equilibrer.
+
+\medskip\noindent\textbf{Mots-cl\'es :} \textit{Big Data, Apache Kafka, Spark Structured Streaming, MinIO, Delta Lake, exactly-once, watermark, GraphX, GraphFrames, PageRank, r\'e\'equilibrage de flotte, Docker Compose.}
+
+\frontsec{Abstract}
+Shared micro-mobility produces a continuous stream of business events (booking, unlock, trip end, cancellation, fault report) that a transactional database cannot analyse without being overloaded. This report presents the design and implementation of \textbf{Pedali}, a distributed analytics chain for a fictional bike and scooter sharing company operating in Casablanca, Rabat, Marrakech and Tangier.
+
+The platform relies on \textbf{Apache Kafka} for ingestion, \textbf{Apache Spark} (RDD, DataFrames, Structured Streaming) for distributed processing, and a \textbf{MinIO} data lake organised in \textbf{Bronze, Silver and Gold} layers. A standalone Spark cluster (1 Master, 2 Workers) is orchestrated with \textbf{Docker Compose}. The batch part compares the RDD and DataFrame models (\texttt{explain} plans, broadcast versus sort-merge join, UDF cost). The production pipeline uses a 10-minute watermark, tumbling, sliding and session windows, deduplication, idempotent \textbf{Delta Lake} writes (\texttt{MERGE}) and exact recovery after a stop through checkpoints.
+
+Finally, the station--trip network is modelled as a weighted directed graph (400 vertices, 4 cities) and analysed with \textbf{GraphFrames} (motifs, net balances) and with \textbf{GraphX} in Scala (PageRank, connected components, shortest paths). GraphX results are cross-checked against an independent DataFrame and NumPy implementation (degrees identical in 100\,\% of cases, PageRank difference below $10^{-14}$), and the whole yields a justified list of stations to rebalance.
+
+\medskip\noindent\textbf{Keywords:} \textit{Big Data, Apache Kafka, Spark Structured Streaming, MinIO, Delta Lake, exactly-once, watermark, GraphX, GraphFrames, PageRank, fleet rebalancing, Docker Compose.}
+
+\frontsec{Tableau des Abr\'eviations}
+\small
+\noindent\begin{minipage}[t]{0.48\linewidth}
+\begin{tabular}{@{}P{2.1cm}P{4.6cm}@{}}\toprule\textbf{Sigle}&\textbf{Signification}\\\midrule
+\textbf{API}&Application Programming Interface\\
+\textbf{AQE}&Adaptive Query Execution\\
+\textbf{CC}&Connected Components\\
+\textbf{ACID}&Atomicit\'e, Coh\'erence, Isolation, Durabilit\'e\\
+\textbf{DAG}&Directed Acyclic Graph\\
+\textbf{EMSI}&\'Ecole Marocaine des Sciences de l'Ing\'enieur\\
+\textbf{ETL}&Extract, Transform, Load\\
+\textbf{JSON}&JavaScript Object Notation\\
+\textbf{KPI}&Key Performance Indicator\\
+\textbf{KRaft}&Kafka Raft (mode sans ZooKeeper)\\
+\textbf{MAD}&Dirham marocain\\
+\bottomrule\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\begin{tabular}{@{}P{2.1cm}P{4.6cm}@{}}\toprule\textbf{Sigle}&\textbf{Signification}\\\midrule
+\textbf{MERGE}&Op\'eration SQL d'upsert (Delta Lake)\\
+\textbf{RDD}&Resilient Distributed Dataset\\
+\textbf{S3}&Simple Storage Service\\
+\textbf{S3A}&Connecteur Hadoop pour S3\\
+\textbf{UDF}&User Defined Function\\
+\textbf{UI}&User Interface\\
+\textbf{WAL}&Write-Ahead Log\\
+\textbf{YARN}&Yet Another Resource Negotiator\\
+\bottomrule\end{tabular}
+\end{minipage}
+\normalsize
+
+\clearpage
+\renewcommand{\contentsname}{Table des mati\`eres}
+\begingroup\hypersetup{linkcolor=black}
+\makeatletter\renewcommand\tableofcontents{\chapter*{\contentsname}\@starttoc{toc}}\makeatother
+\tableofcontents
+\clearpage
+\renewcommand{\listfigurename}{Table des figures}
+\makeatletter\renewcommand\listoffigures{\chapter*{\listfigurename}\@starttoc{lof}}\makeatother
+\listoffigures
+\clearpage
+\renewcommand{\listtablename}{Liste des tableaux}
+\makeatletter\renewcommand\listoftables{\chapter*{\listtablename}\@starttoc{lot}}\makeatother
+\listoftables
+\endgroup
+
+%=====================================================  CORPS
+\clearpage\pagenumbering{arabic}\setcounter{page}{1}
+
+\chapter{Introduction G\'en\'erale et Probl\'ematique}
+\section{Contexte du Projet}
+Pedali.ma est un service fictif de v\'elos, v\'elos \`a assistance \'electrique et trottinettes en libre-service, pr\'esent \`a Casablanca, Rabat, Marrakech et Tanger. L'application mobile et les bornes reposent sur une API Spring Boot et une base PostgreSQL ; elles produisent des \'ev\'enements m\'etier \`a chaque changement d'\'etat d'un trajet. Lancer des analyses lourdes (chiffre d'affaires par zone, taux de pannes, flux entre stations) directement sur cette base transactionnelle la ralentirait au d\'etriment des usagers.
+
+La solution consiste \`a publier ces \'ev\'enements dans \textbf{Apache Kafka}, puis \`a les traiter de mani\`ere distribu\'ee avec \textbf{Apache Spark}. Les r\'esultats sont conserv\'es au format Parquet dans un lac de donn\'ees, sans remplacer PostgreSQL : la cha\^ine analytique \emph{compl\`ete} le syst\`eme op\'erationnel.
+
+\section{Probl\'ematique Scientifique et Technique}
+\begin{quote}\itshape\textbf{Probl\'ematique :} comment construire une cha\^ine Big Data reproductible qui collecte les \'ev\'enements de trajets, les traite en batch et en continu avec des garanties de coh\'erence (retards, doublons, reprise apr\`es panne), puis exploite la structure en r\'eseau des stations pour prendre des d\'ecisions de r\'e\'equilibrage de flotte ?\end{quote}
+Elle se d\'ecline en quatre d\'efis :
+\begin{enumerate}
+\item \textbf{Le choix du mod\`ele de calcul} : RDD, DataFrame ou SQL, et le co\^ut r\'eel de chaque abstraction.
+\item \textbf{La qualit\'e du flux} : \'ev\'enements tardifs, doublons de livraison, sch\'ema impos\'e, ordre non garanti.
+\item \textbf{La tol\'erance aux pannes} : arr\^eter et relancer le pipeline sans perdre ni dupliquer de donn\'ees.
+\item \textbf{L'exploitation du r\'eseau} : transformer les trajets en graphe pour d\'etecter centralit\'e, motifs et d\'es\'equilibres.
+\end{enumerate}
+
+\section{Objectifs et P\'erim\`etre Fonctionnel}
+Le projet couvre six parties (Tableau~\ref{tab:parties}). Les trois premi\`eres forment le jalon~1 (batch), les trois suivantes le jalon~2 (streaming, production, graphes).
+\begin{table}[H]\centering\small
+\caption{Parties du projet et notions \'evalu\'ees}\label{tab:parties}
+\begin{tabular}{@{}l P{4.2cm} P{7.2cm}@{}}\toprule
+\textbf{Partie}&\textbf{Th\`eme}&\textbf{Notions}\\\midrule
+\textbf{1}&Cluster et positionnement&Master/Worker, Driver/Executor, limites de MapReduce\\
+\textbf{2}&SparkCore (RDD)&Transformations, actions, lineage, DAG, stages\\
+\textbf{3}&Spark SQL, DataFrames&Jointures, UDF, Parquet, \texttt{explain}, Catalyst\\
+\textbf{4}&Structured Streaming&Table infinie, micro-batch, watermark\\
+\textbf{5}&Pipeline de production&Offsets, exactly-once, fen\^etres, Delta Lake\\
+\textbf{6}&Graphes&GraphFrames, GraphX, PageRank, rééquilibrage\\\bottomrule
+\end{tabular}\end{table}
+
+\section{Organisation du M\'emoire}
+Le chapitre~2 d\'ecrit les donn\'ees et l'architecture. Le chapitre~3 pr\'esente le traitement batch (Parties 1 \`a 3). Le chapitre~4 traite le streaming et le pipeline de production (Parties 4 et 5). Le chapitre~5 d\'etaille l'analyse de graphes (Partie 6). Le chapitre~6 conclut et pr\'esente les limites et perspectives.
+
+%-----------------------------------------------------
+\chapter{Donn\'ees, Architecture et Environnement}
+\section{Description des Donn\'ees}
+Deux sources alimentent la plateforme (Tableau~\ref{tab:sources}). Le flux \texttt{trips} contient un \'ev\'enement JSON par changement d'\'etat (\texttt{RESERVED}, \texttt{UNLOCKED}, \texttt{ENDED}, \texttt{CANCELLED}, \texttt{FAULT\_REPORTED}). Le r\'ef\'erentiel \texttt{stations.json} d\'ecrit les 400 stations.
+\begin{table}[H]\centering\small
+\caption{Inventaire des sources de donn\'ees de Pedali}\label{tab:sources}
+\begin{tabular}{@{}l P{3.0cm} P{3.2cm} P{4.4cm}@{}}\toprule
+\textbf{Source}&\textbf{Format}&\textbf{Granularit\'e}&\textbf{Champs cl\'es}\\\midrule
+\textbf{Flux trajets}&JSON, topic Kafka \texttt{trips} (3 partitions)&1 \'ev\'enement par changement d'\'etat&\texttt{trip\_id}, \texttt{vehicle\_type}, \texttt{start\_station}, \texttt{end\_station}, \texttt{status}, \texttt{duration\_s}, \texttt{price\_mad}, \texttt{event\_time}\\
+\textbf{Stations}&JSON statique (400 lignes)&1 ligne par station&\texttt{station\_id}, ville, quartier, type de zone, capacit\'e, latitude, longitude\\\bottomrule
+\end{tabular}\end{table}
+Le g\'en\'erateur de donn\'ees (\texttt{producer/producer.py}) reproduit ce sch\'ema et injecte volontairement environ 5\,\% d'\'ev\'enements en retard (jusqu'\`a 15 minutes) et 2\,\% de doublons, ainsi que quatre sc\'enarios de v\'erification : couloirs pendulaires r\'esidentiel$\rightarrow$affaires le matin, station qui se vide (\texttt{S-CAS-042}), boucle touristique \`a Marrakech et v\'ehicule \`a pannes r\'ep\'et\'ees (\texttt{V-SC-0666}).
+
+\section{Architecture Mise en Place}
+La Figure~\ref{fig:archi} pr\'esente la cha\^ine de bout en bout. Les \'ev\'enements transitent par Kafka, Spark Structured Streaming les nettoie et les agr\`ege, et chaque \'etape \'ecrit dans une couche du lac MinIO.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\footnotesize,node distance=7mm and 9mm,
+ box/.style={draw=teal,fill=tealbg,rounded corners=2pt,align=center,minimum height=1.05cm,minimum width=2.3cm,thick},
+ src/.style={draw=navy,fill=white,rounded corners=2pt,align=center,minimum height=1.05cm,minimum width=2.3cm,thick},
+ arr/.style={-{Stealth[length=2mm]},teal,thick}]
+\node[src](api){API Pedali\\ PostgreSQL};
+\node[box,right=of api](kafka){Kafka\\ topic \texttt{trips}};
+\node[box,right=of kafka](spark){Spark Streaming\\ 1 Master, 2 Workers};
+\node[box,right=of spark](lake){Lac MinIO\\ Bronze/Silver/Gold};
+\node[src,below=of lake](graph){GraphFrames (PySpark)\\ GraphX (Scala)};
+\node[src,below=of spark](res){R\'esultats Parquet\\ tableau de bord};
+\draw[arr](api)--(kafka);\draw[arr](kafka)--(spark);\draw[arr](spark)--(lake);
+\draw[arr](lake)--(graph);
+\draw[arr](graph)--(res);
+\draw[arr](spark)--(res);
+\end{tikzpicture}
+\caption{Cha\^ine analytique Pedali, de l'API au tableau de bord}\label{fig:archi}\end{figure}
+
+Les trois couches du lac se d\'efinissent ainsi :
+\begin{enumerate}
+\item \textbf{Bronze} (\texttt{s3a://lake/bronze/}) : enveloppe JSON brute avec m\'etadonn\'ees Kafka (topic, partition, offset), conserv\'ee telle que re\c cue pour rejouer le flux.
+\item \textbf{Silver} (\texttt{silver/}) : \'ev\'enements typ\'es, d\'edupliqu\'es et valid\'es, au format Parquet partitionn\'e par ville et par date.
+\item \textbf{Gold} (\texttt{gold/}) : indicateurs agr\'eg\'es (KPI par fen\^etre, taux, sessions) en tables Delta, et r\'esultats des analyses de graphes.
+\end{enumerate}
+
+\section{Environnement Technique}
+Toute la pile est d\'ecrite dans un seul fichier \texttt{docker-compose.yml} (8 services) et d\'emarre par \texttt{docker compose up -d --build}. Les versions sont fix\'ees pour garantir la compatibilit\'e (Tableau~\ref{tab:versions}).
+\begin{table}[H]\centering\small
+\caption{Versions des composants}\label{tab:versions}
+\begin{tabular}{@{}l l P{6.6cm}@{}}\toprule
+\textbf{Composant}&\textbf{Version}&\textbf{R\^ole}\\\midrule
+Apache Spark&3.5.3 (Scala 2.12, Java 17)&Moteur de calcul, cluster standalone (1 Master, 2 Workers de 2 c\oe urs et 2\,Go)\\
+Apache Kafka&3.7.0 (mode KRaft)&Bus d'\'ev\'enements, topic \texttt{trips} \`a 3 partitions\\
+MinIO&derni\`ere image stable&Stockage objet compatible S3, bucket \texttt{lake}\\
+Delta Lake&3.2.0&Tables Gold transactionnelles (\texttt{MERGE})\\
+GraphFrames&0.8.3 (Spark 3.5, Scala 2.12)&Motifs et algorithmes de graphe en PySpark\\
+GraphX&inclus dans Spark 3.5.3&Algorithmes de graphe en Scala (\texttt{spark-shell})\\
+Hadoop S3A&3.3.4&Connecteur entre Spark et MinIO\\\bottomrule
+\end{tabular}\end{table}
+
+%-----------------------------------------------------
+\chapter{Traitement Batch : Cluster, RDD et DataFrames}
+\section{Partie 1 : Mise en Place du Cluster}
+\subsection{R\'esultat attendu}
+Le cluster Spark standalone est compos\'e d'un Master et de deux Workers. Un conteneur \texttt{jupyter} joue le r\^ole de Driver : il cr\'ee la \texttt{SparkSession}, qui d\'emande des Executors au Master (port 7077). Un test de bout en bout \'ecrit puis relit un fichier dans le bucket MinIO par le connecteur S3A.
+\begin{figure}[H]\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=0.9\linewidth]{assets/p1_master_ui.png}}
+\caption{Spark Master UI avec les deux Workers \texttt{ALIVE} (4 c\oe urs et 4\,Gio au total)}\label{fig:p1master}\end{figure}
+
+\subsection{Positionnement : Spark face \`a MapReduce}
+MapReduce \'ecrit chaque r\'esultat interm\'ediaire sur disque entre deux \'etapes. Spark conserve les donn\'ees en m\'emoire entre les transformations d'un m\^eme DAG, ne mat\'erialise qu'aux fronti\`eres de \textit{shuffle} et reconstruit une partition perdue par son \textit{lineage}. Ces choix r\'eduisent fortement la latence des traitements it\'eratifs (PageRank) et interactifs.
+
+\section{Partie 2 : Traitement Batch avec SparkCore (RDD)}
+Le jeu de r\'ef\'erence compte 50\,000 \'ev\'enements g\'en\'er\'es. Le chiffre d'affaires par ville est calcul\'e en filtrant les \'ev\'enements \texttt{ENDED} puis en appliquant \texttt{map} et \texttt{reduceByKey} sur des paires \texttt{(ville, prix)}. Le Tableau~\ref{tab:ca} donne le r\'esultat.
+\begin{table}[H]\centering\small
+\caption{Chiffre d'affaires par ville (RDD, \'ev\'enements \texttt{ENDED})}\label{tab:ca}
+\begin{tabular}{@{}lr@{}}\toprule\textbf{Ville}&\textbf{CA (MAD)}\\\midrule
+Casablanca&249\,893,09\\Rabat&137\,485,02\\Marrakech&111\,443,12\\Tanger&55\,257,21\\\bottomrule\end{tabular}\end{table}
+Trois observations d\'ecoulent du plan d'ex\'ecution :
+\begin{itemize}
+\item \textbf{Lineage et DAG} : \texttt{reduceByKey} cr\'ee une fronti\`ere de shuffle, donc deux stages (lecture et filtrage, puis agr\'egation). La dur\'ee moyenne par ville et type de v\'ehicule en n\'ecessite aussi deux.
+\item \textbf{Doublons} : 15\,618 \'ev\'enements \texttt{ENDED} pour 15\,308 trajets distincts, soit 310 doublons de livraison \`a \'eliminer avant tout calcul financier.
+\item \textbf{Station la plus active} : \texttt{S-CAS-042} (346 d\'eparts), suivie de \texttt{S-CAS-060} (208) et \texttt{S-RAB-087} (192). La premi\`ere est la station qui se vide du sc\'enario inject\'e (aucune arriv\'ee).
+\end{itemize}
+La Spark UI du cluster confirme ce plan. La Figure~\ref{fig:p2jobs} liste les neuf jobs de la Partie 2. Le premier job de chaque calcul (Job~0 pour le CA, 4\,s ; Job~3 pour la dur\'ee moyenne, 3\,s) ex\'ecute les deux stages et lit le fichier depuis MinIO. Les r\'ep\'etitions suivantes (Jobs~1 et 2, puis 4 et 5) affichent « 2/2 (2 skipped) » et ne durent plus que 0,1 \`a 0,2\,s : Spark r\'eutilise les fichiers de shuffle d\'ej\`a \'ecrits et \textbf{ignore le stage de lecture} (Figure~\ref{fig:p2dag}, \`a gauche, stage~4 en gris).
+
+\begin{figure}[H]\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=0.97\linewidth]{assets/p2_jobs.png}}
+\caption{Spark UI de la Partie 2 : neuf jobs RDD, groupes \texttt{ca\_ville} et \texttt{duree\_moy}}\label{fig:p2jobs}\end{figure}
+
+\begin{figure}[H]\centering
+\begin{minipage}[t]{0.47\linewidth}\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=\linewidth]{assets/p2_dag_job2.png}}\\[2pt]{\small (a) Job 2 : CA par ville, stage 4 ignor\'e}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=\linewidth]{assets/p2_dag_job6.png}}\\[2pt]{\small (b) Job 6 : dur\'ee moyenne, deux stages ex\'ecut\'es}
+\end{minipage}
+\caption{DAG des stages dans la Spark UI : \texttt{textFile} puis \texttt{reduceByKey} (fronti\`ere de shuffle \`a l'origine du second stage)}\label{fig:p2dag}\end{figure}
+
+Le stage de lecture du Job~6 traite 15,3\,Mio en entr\'ee et \'ecrit 7,0\,Kio de shuffle ; le stage d'agr\'egation lit ces 7,0\,Kio et les renvoie au Driver par \texttt{takeOrdered}. Sur le cluster, le CA par ville prend de 0,141 \`a 0,18\,s selon l'ex\'ecution (\textbf{0,18\,s} dans le fichier de r\'esultats final) et la dur\'ee moyenne de 0,155 \`a 0,179\,s (\textbf{0,163\,s} dans le fichier final), en deux stages chacune (stages 4--5 puis 10--11).
+
+\section{Partie 3 : Spark SQL et DataFrames}
+\subsection{Sch\'ema, nettoyage et Silver}
+Les JSON sont lus avec un sch\'ema explicite (pas d'inf\'erence), valid\'es puis \'ecrits en Parquet partitionn\'e par ville. Sur le jeu de r\'ef\'erence, \textbf{50\,000 lignes} sont conserv\'ees sur 51\,036 lues : la diff\'erence correspond aux doublons et aux lignes rejet\'ees par la validation.
+
+\subsection{Trois mod\`eles de calcul pour la m\^eme requ\^ete}
+Le Tableau~\ref{tab:bench} compare RDD, DataFrame et SQL sur le chiffre d'affaires par ville.
+\begin{table}[H]\centering\small
+\caption{Temps d'ex\'ecution du m\^eme calcul (cluster Docker, relev\'es du terminal)}\label{tab:bench}
+\begin{tabular}{@{}lc@{}}\toprule\textbf{Mod\`ele}&\textbf{Temps (s)}\\\midrule
+RDD&0,180\\DataFrame&2,209\\Spark SQL&0,994\\\bottomrule\end{tabular}\end{table}
+\noindent Sur ce petit volume, le RDD est le plus rapide (0,18\,s) ; le DataFrame (2,2\,s) et Spark SQL (1,0\,s) sont plus lents. Cet \'ecart n'est pas d\'ecomposable avec nos mesures : il inclut vraisemblablement le co\^ut fixe d'analyse et d'optimisation de Catalyst, ainsi que la lecture du JSON depuis MinIO, mais nous ne l'avons pas isol\'e. L'int\'er\^et du DataFrame est ailleurs : il autorise l'optimisation de requ\^ete (\textit{predicate pushdown}, \'elagage de colonnes, visibles dans la Figure~\ref{fig:explain}) et le format binaire Tungsten, qui comptent davantage avec le volume et la complexit\'e.
+
+\begin{figure}[H]\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=0.96\linewidth]{assets/p3_jobs.png}}
+\caption{Spark UI de la Partie 3 : jobs \texttt{DataFrame - CA par ville} (groupe \texttt{ca\_df}), avec stages ex\'ecut\'es et stages ignor\'es (\textit{skipped}) gr\^ace \`a la r\'eutilisation des \'echanges}\label{fig:p3jobs}\end{figure}
+
+\subsection{Jointure : broadcast contre sort-merge}
+La jointure entre \'ev\'enements et r\'ef\'erentiel est planifi\'ee en \texttt{BroadcastHashJoin} (Figure~\ref{fig:p3plan}) : la petite table n'est pas redistribu\'ee, elle est diffus\'ee aux Executors. Sur le cluster, la Spark UI mesure :
+\begin{itemize}
+\item \textbf{Table des trajets} : 15\,618 lignes \texttt{ENDED} lues (fichier JSON de 15,3\,Mio), avec les filtres \texttt{status = ENDED} et \texttt{isnotnull(start\_station)} pouss\'es jusqu'au scan (\texttt{PushedFilters}) ;
+\item \textbf{Table des stations} : 400 lignes, diffus\'ee (\texttt{BroadcastExchange}) en 91\,ms de collecte, 9\,ms de construction et 2\,ms de diffusion, pour 2,0\,Mio ;
+\item \textbf{Agr\'egation} : un \texttt{HashAggregate} partiel de 767\,ms au total produit 92 lignes, puis un \texttt{Exchange} par hachage de (ville, zone), puis un \texttt{HashAggregate} final de 46 lignes et un tri par plage.
+\end{itemize}
+Le plan est un \texttt{AdaptiveSparkPlan} : l'ex\'ecution adaptative (AQE) a fusionn\'e les 8 partitions de shuffle en une seule (\texttt{AQEShuffleRead coalesced}), car les donn\'ees sont tr\`es petites (quelques Kio). En d\'esactivant le seuil de diffusion, le plan devient un \texttt{SortMergeJoin} avec deux \texttt{Exchange} (shuffles) sur les deux tables, plus co\^uteux.
+
+\begin{figure}[H]\centering
+\begin{minipage}[t]{0.50\linewidth}\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=\linewidth]{assets/p3_plan_query12.png}}\\[2pt]{\small (a) Plan SQL (Query 12)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=\linewidth]{assets/p3_dag_stage60.png}}\\[2pt]{\small (b) DAG du stage de diffusion}
+\end{minipage}
+\caption{Jointure \'ev\'enements/stations en \texttt{BroadcastHashJoin} (Spark UI, onglet SQL)}\label{fig:p3plan}\end{figure}
+Avec la diffusion automatique d\'esactiv\'ee, le plan physique de la jointure devient un \texttt{SortMergeJoin} : chaque table subit un \texttt{Exchange hashpartitioning} (8 partitions) puis un \texttt{Sort}, soit deux redistributions r\'eseau que le \texttt{BroadcastHashJoin} de la Figure~\ref{fig:p3plan} \'evite. On y lit aussi les filtres pouss\'es dans le scan (\texttt{PushedFilters}) et l'\'elagage des colonnes (\texttt{ReadSchema}).
+
+\begin{figure}[H]\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=0.97\linewidth]{assets/p3_explain_terminal.png}}
+\caption{Terminal : plan physique \texttt{SortMergeJoin} de \texttt{explain(True)} et temps mesur\'es sur le cluster}\label{fig:explain}\end{figure}
+
+\subsection{UDF contre fonction native}
+Une UDF Python est opaque pour Catalyst et impose la s\'erialisation ligne \`a ligne vers l'interpr\'eteur Python. Sur un jeu multipli\'e par 40 (624\,720 lignes), l'UDF prend \textbf{1,371\,s contre 0,435\,s} pour \texttt{when/otherwise}, soit 3,2 fois plus. Sur la colonne \texttt{trip\_band}, l'\'ecart est plus faible (1,236\,s contre 0,982\,s). On privil\'egie donc \texttt{when/otherwise} et les fonctions natives.
+
+\subsection{Indicateurs par type de zone}
+Le Tableau~\ref{tab:zone} donne les cinq premi\`eres zones de Casablanca. Le r\'esidentiel domine en volume, suivi du centre d'affaires, ce qui confirme la structure pendulaire du r\'eseau.
+\begin{table}[H]\centering\small
+\caption{Trajets et chiffre d'affaires par type de zone, Casablanca}\label{tab:zone}
+\begin{tabular}{@{}lrr@{}}\toprule\textbf{Zone}&\textbf{Trajets}&\textbf{CA (MAD)}\\\midrule
+R\'esidentiel&3\,067&111\,274,64\\Centre d'affaires&1\,834&66\,828,27\\Tourisme&706&25\,285,93\\Universit\'e&488&17\,817,36\\Gare&425&14\,852,17\\\bottomrule\end{tabular}\end{table}
+
+%-----------------------------------------------------
+\chapter{Streaming et Pipeline de Production}
+\section{Partie 4 : Structured Streaming depuis Kafka}
+\subsection{Principe}
+Structured Streaming traite le flux comme une \textbf{table infinie} : chaque micro-batch ajoute des lignes, et la requ\^ete est r\'e\'evalu\'ee de fa\c con incr\'ementale. Cinq requ\^etes tournent en parall\`ele sur le m\^eme topic :
+\begin{enumerate}
+\item \texttt{console\_raw} : affichage des \'ev\'enements pars\'es (preuve de micro-batches successifs) ;
+\item \texttt{bronze\_raw} : \'ecriture de l'enveloppe brute avec topic, partition et offset dans la couche Bronze ;
+\item \texttt{counts} : comptage par statut, en mode \texttt{complete} ;
+\item \texttt{window\_watermark} : agr\'egation par fen\^etre de 10 minutes avec watermark de 10 minutes, en mode \texttt{update} ;
+\item \texttt{late\_monitor} : moniteur \texttt{foreachBatch} qui qualifie chaque \'ev\'enement tardif.
+\end{enumerate}
+
+\subsection{Watermark : r\`egle exacte}
+Le watermark vaut $\max(\texttt{event\_time}) - 10\ \text{min}$. Une fen\^etre est finalis\'ee, et son \'etat purg\'e, d\`es que le watermark d\'epasse sa fin. Un \'ev\'enement n'est ignor\'e que si \textbf{sa fen\^etre est d\'ej\`a ferm\'ee}, et non simplement s'il est en retard sur le watermark :
+\begin{equation}
+\text{ignor\'e} \iff \text{fin de fen\^etre}(e) \le \text{watermark}.
+\end{equation}
+Le g\'en\'erateur envoie des \'ev\'enements de test \texttt{T-LATE} avec 15, 5 puis 25 minutes de retard, pour observer les trois verdicts dans le moniteur.
+Le sink console montre des micro-batchs successifs (Figures~\ref{fig:p4raw} et~\ref{fig:p4agg}). Dans \texttt{console\_raw}, les \'ev\'enements du batch~1 portent les offsets Kafka 1\,720 \`a 1\,727 et ceux du batch~2 les offsets 3\,450 \`a 3\,457 : chaque batch consomme la suite du pr\'ec\'edent sur la partition~0. Les agr\'egations affichent des compteurs qui augmentent d'un batch \`a l'autre (par exemple 2\,150 puis 4\,461 puis 4\,584 pour Casablanca sur la fen\^etre 00:20--00:30), car le mode \texttt{update} r\'e\'emet les fen\^etres modifi\'ees.
+
+\begin{figure}[H]\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=0.85\linewidth]{assets/p4_console_raw.png}}
+\caption{Sink console de \texttt{console\_raw} : batchs 1 et 2 avec \texttt{kafka\_partition} et \texttt{kafka\_offset}}\label{fig:p4raw}\end{figure}
+
+\begin{figure}[H]\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=0.62\linewidth]{assets/p4_counts_window.png}}
+\caption{Agr\'egations en streaming : comptage par ville et statut (batch 0, mode \texttt{complete}) et fen\^etres de 10 minutes (batch 2, mode \texttt{update})}\label{fig:p4agg}\end{figure}
+
+\subsection{R\'esultats mesur\'es sur le cluster}
+Le producteur a \'emis environ 20 \'ev\'enements par seconde pendant 180\,s. Les cinq requ\^etes ont lu \textbf{4\,950 lignes} au total (offsets finaux 1\,725, 1\,612 et 1\,613 sur les trois partitions du topic, soit 4\,950), et la couche Bronze contient 57 fichiers JSON. La Figure~\ref{fig:p4ui} montre les cinq requ\^etes actives dans la Spark UI ; le Tableau~\ref{tab:p4} r\'esume leurs mesures.
+
+\begin{figure}[H]\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=0.97\linewidth]{assets/p4_streaming_ui.png}}
+\caption{Spark UI, onglet \textit{Structured Streaming} : cinq requ\^etes actives (Partie 4)}\label{fig:p4ui}\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Mesures des requ\^etes de streaming (180\,s, environ 20 \'ev./s)}\label{tab:p4}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+\textbf{Requ\^ete}&\textbf{Batchs}&\textbf{Entr\'ee (l/s)}&\textbf{Traitement (l/s)}&\textbf{Latence m\'ed. (ms)}&\textbf{Latence p95 (ms)}\\\midrule
+\texttt{console\_raw}&19&19,3&254,0&726&9\,834\\
+\texttt{bronze\_raw}&19&19,3&216,8&912&10\,579\\
+\texttt{late\_monitor}&19&19,4&190,3&967&10\,215\\
+\texttt{window\_watermark}&18&19,3&89,0&2\,212&15\,479\\
+\texttt{counts\_city\_status}&18&19,3&72,3&2\,767&22\,914\\\bottomrule\end{tabular}\end{table}
+\noindent Le d\'ebit d'entr\'ee (19,3 lignes/s) correspond au rythme du producteur, et chaque requ\^ete traite plus vite qu'elle ne re\c coit (72 \`a 254 lignes/s) : le pipeline n'accumule pas de retard. Les deux agr\'egations (fen\^etre et comptage) sont les plus lentes, ce qui est attendu car elles maintiennent un \'etat. La latence p95 est nettement sup\'erieure \`a la m\'ediane ; nous n'avons pas analys\'e l'origine de ces pics.
+
+\paragraph{Verdicts du watermark.} Le moniteur a accept\'e 141 \'ev\'enements en retard et en a ignor\'e 30. Deux lignes de sa sortie illustrent la r\`egle : \texttt{T-LATE-0003}, avec 24,9 minutes de retard, est ignor\'e car sa fen\^etre $[23\!:\!50,\,00\!:\!00)$ est d\'ej\`a ferm\'ee (fin $\le$ watermark 00{:}11{:}37) ; \texttt{T-LATE-0005}, avec 4,9 minutes de retard, est accept\'e car sa fen\^etre $[00\!:\!10,\,00\!:\!20)$ est encore ouverte. La Figure~\ref{fig:p4wm} montre le moniteur au batch~4 : \texttt{T-LATE-0025}, avec 14,9 minutes de retard, est accept\'e bien que son retard d\'epasse 10 minutes, car sa fen\^etre est encore ouverte. C'est le comportement attendu de la r\`egle \'enonc\'ee plus haut.
+
+\begin{figure}[H]\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=0.97\linewidth]{assets/p4_watermark.png}}
+\caption{Lignes \texttt{[WATERMARK]} : verdict du moniteur et bilan du batch~4}\label{fig:p4wm}\end{figure}
+
+\paragraph{Couche Bronze.} La Figure~\ref{fig:p4minio} montre le lac apr\`es l'ex\'ecution (22,3\,Mio et 81 objets dans le bucket) et les fichiers d'enveloppe \'ecrits par \texttt{bronze\_raw} dans \texttt{bronze/trips\_raw}, avec le dossier \texttt{\_spark\_metadata} qui garantit l'\'ecriture atomique des fichiers.
+
+\begin{figure}[H]\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=0.9\linewidth]{assets/p4_minio.png}}
+\caption{Console MinIO : bucket \texttt{lake} (haut) et \texttt{lake/bronze/trips\_raw} (bas)}\label{fig:p4minio}\end{figure}
+
+\section{Partie 5 : Pipeline de Production Spark--Kafka}
+\subsection{Fen\^etres et sinks}
+\begin{table}[H]\centering\small
+\caption{Requ\^etes du pipeline de production (d\'eclenchement toutes les 10 secondes)}\label{tab:p5}
+\begin{tabular}{@{}l P{3.2cm} P{4.6cm} P{2.6cm}@{}}\toprule
+\textbf{Requ\^ete}&\textbf{Fen\^etre}&\textbf{Contenu}&\textbf{Sink}\\\midrule
+\texttt{silver}&--&Nettoyage et d\'eduplication&Parquet (ville, date)\\
+\texttt{kpi}&Tumbling 10\,min&Volume, dur\'ee, CA, pannes&Delta (\texttt{MERGE})\\
+\texttt{rates}&Sliding 10\,min / 5\,min&Taux par station&Delta (\texttt{MERGE})\\
+\texttt{sessions}&Session (inactivit\'e)&Sessions d'usagers ferm\'ees&Parquet (append)\\
+\texttt{sessions\_live}&Session, sans watermark&Vue en cours&Console (complete)\\\bottomrule
+\end{tabular}\end{table}
+La fen\^etre \textit{session} ne supporte pas le mode \texttt{update} : les sessions ferm\'ees sont donc \'ecrites en \texttt{append}, et une vue en cours est affich\'ee \`a part en mode \texttt{complete}.
+
+\subsection{Exactly-once et reprise apr\`es panne}
+La garantie de bout en bout repose sur trois \'el\'ements : une \textbf{source rejouable} (Kafka, offsets conserv\'es), un \textbf{point de contr\^ole} (offsets et \'etat des agr\'egations dans un journal WAL) et un \textbf{sink idempotent} (\texttt{MERGE} Delta dans \texttt{foreachBatch}, qui r\'e\'ecrit le m\^eme r\'esultat si un batch est rejou\'e). Spark ne valide pas ses offsets dans Kafka : un \textit{listener} Python les reporte vers le groupe de consommation \texttt{pedali-silver} pour que \texttt{kafka-consumer-groups.sh --describe} reste lisible.
+
+La d\'emonstration (les commandes de \texttt{scripts/demo\_part5.sh}, environ 12 minutes) encha\^ine un premier run de 3 minutes, un arr\^et du pipeline pendant que le producteur continue d'\'emettre (2 minutes), un second run sur le m\^eme point de contr\^ole, puis une v\'erification apr\`es chaque run. Le contr\^ole de reprise compare l'offset de d\'epart du premier batch du second run aux offsets du dernier point de contr\^ole du premier : ils doivent \^etre identiques.
+
+\subsection{R\'esultats mesur\'es sur le cluster}
+\paragraph{Premier run.} Pendant 3 minutes, les cinq requ\^etes ont tourn\'e en parall\`ele (Figure~\ref{fig:p5ui}). Elles ont lu 25\,410 lignes, bien plus que les 3\,600 que produirait le producteur \`a 20 \'ev\'enements par seconde : le topic contenait d\'ej\`a les \'ev\'enements \'emis depuis la Partie 4 (le producteur n'avait pas \'et\'e arr\^et\'e), le d\'ebit d'entr\'ee mesur\'e inclut donc ce retard \`a rattraper.
+
+\begin{figure}[H]\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=0.97\linewidth]{assets/p5_streaming_ui.png}}
+\caption{Spark UI : les cinq requ\^etes du pipeline de production (Partie 5)}\label{fig:p5ui}\end{figure}
+
+\paragraph{Arr\^et et reprise.} Le pipeline est arr\^et\'e, puis relanc\'e apr\`es 2 minutes sur le m\^eme point de contr\^ole. Le premier micro-batch du second run d\'emarre aux offsets \texttt{\{2: 8304, 1: 8551, 0: 8555\}}, identiques \`a ceux du dernier batch valid\'e du premier run : le contr\^ole automatique conclut « IDENTIQUES, reprise au bon offset » (Figure~\ref{fig:p5rep}).
+
+\begin{figure}[H]\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=0.97\linewidth]{assets/p5_reprise.png}}
+\caption{Contr\^ole de reprise et bilan du second run}\label{fig:p5rep}\end{figure}
+
+\paragraph{V\'erification de bout en bout.} Apr\`es chaque run, le script compare le contenu de Kafka, jusqu'aux offsets du point de contr\^ole, \`a celui du Silver (Tableau~\ref{tab:p5verif}, Figure~\ref{fig:p5ver}).
+
+\begin{table}[H]\centering\small
+\caption{V\'erification perte/doublon apr\`es chaque run}\label{tab:p5verif}
+\begin{tabular}{@{}lrr@{}}\toprule\textbf{Mesure}&\textbf{Apr\`es le run 1}&\textbf{Apr\`es le run 2}\\\midrule
+Messages Kafka lus&25\,410&37\,873\\
+\'Ev\'enements distincts&24\,892&37\,123\\
+Lignes dans le Silver&24\,845&36\,990\\
+Absents du Silver&47&133\\
+\quad dont trop en retard (au-del\`a du watermark)&47&133\\
+\quad dont inexpliqu\'es&0&0\\
+Doublons (\texttt{trip\_id}, \texttt{status})&0&0\\
+Versions de la table Delta Gold&5&8\\
+Fichiers Parquet du Silver&440&754\\\bottomrule\end{tabular}\end{table}
+\noindent Les deux contr\^oles concluent « sans perte, sans doublon ». La diff\'erence entre \'ev\'enements distincts et lignes du Silver correspond exactement aux \'ev\'enements arriv\'es apr\`es la fermeture de leur fen\^etre (47 puis 133), jamais \`a une perte inexpliqu\'ee. Les messages en trop par rapport aux \'ev\'enements distincts sont les doublons de livraison, \'elimin\'es par le Silver. Le second run a lu 12\,463 lignes, ce qui est exactement la diff\'erence entre les deux totaux Kafka (37\,873 moins 25\,410).
+
+\begin{figure}[H]\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=0.97\linewidth]{assets/p5_verify.png}}
+\caption{Verdicts de la v\'erification apr\`es le run 1 (haut) et le run 2 (bas)}\label{fig:p5ver}\end{figure}
+
+\paragraph{Supervision Kafka.} Spark ne valide pas ses offsets dans Kafka ; le \textit{listener} les reporte vers le groupe \texttt{pedali-silver}. Quand le pipeline est arr\^et\'e, le groupe n'a plus de membre actif et le \textit{lag} correspond aux \'ev\'enements arriv\'es depuis (Figure~\ref{fig:p5lag}). Les offsets courants (8\,555, 8\,551, 8\,304 puis 12\,634, 12\,782, 12\,457) co\"incident avec ceux des points de contr\^ole.
+
+\begin{figure}[H]\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=0.85\linewidth]{assets/p5_lag.png}}
+\caption{\texttt{kafka-consumer-groups.sh --describe} apr\`es le run 1 (haut) et apr\`es le run 2 (bas)}\label{fig:p5lag}\end{figure}
+
+\paragraph{Historique Delta.} Chaque micro-batch de la requ\^ete \texttt{kpi} produit un \texttt{MERGE} dans la table Gold (Tableau~\ref{tab:p5delta}). L'\'ecart de temps entre les versions 4 et 5 correspond \`a la pause entre les deux runs.
+
+\begin{table}[H]\centering\small
+\caption{\texttt{DESCRIBE HISTORY} de la table Gold \texttt{kpi\_city\_10min} (extrait de la sortie du terminal)}\label{tab:p5delta}
+\begin{tabular}{@{}rlP{1.6cm}rrrr@{}}\toprule
+\textbf{Ver.}&\textbf{Horodatage}&\textbf{Op.}&\textbf{Lignes source}&\textbf{Mises \`a jour}&\textbf{Ins\'er\'ees}&\textbf{Dur\'ee (ms)}\\\midrule
+0&00{:}38{:}54&WRITE&--&--&11&--\\
+1&00{:}40{:}05&MERGE&10&10&0&56\,760\\
+2&00{:}40{:}38&MERGE&12&8&4&24\,393\\
+3&00{:}41{:}00&MERGE&10&10&0&20\,161\\
+4&00{:}41{:}17&MERGE&11&7&4&12\,924\\
+5&00{:}50{:}43&MERGE&9&9&0&66\,080\\
+6&00{:}51{:}13&MERGE&8&8&0&23\,393\\
+7&00{:}51{:}27&MERGE&8&8&0&12\,366\\\bottomrule\end{tabular}\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Mesures de la requ\^ete \texttt{silver} (Partie 5)}\label{tab:perf}
+\begin{tabular}{@{}lrr@{}}\toprule\textbf{Mesure}&\textbf{Run 1}&\textbf{Run 2}\\\midrule
+Lignes lues&25\,410&12\,463\\
+D\'ebit d'entr\'ee (lignes/s)&89,9&39,9\\
+D\'ebit de traitement (lignes/s)&127,8&76,7\\
+Latence de micro-batch, m\'ediane (ms)&9\,305&8\,524\\
+Latence de micro-batch, p95 (ms)&44\,262&26\,456\\
+Doublons dans le Silver&0&0\\
+Offsets repris \`a l'identique&--&oui\\\bottomrule\end{tabular}\end{table}
+\noindent Les latences sont nettement plus hautes qu'en Partie 4 : les requ\^etes \texttt{kpi} et \texttt{rates} atteignent environ 28\,s de m\'ediane. La machine h\^ote ne dispose que de quatre c\oe urs pour cinq requ\^etes et deux Workers, et les \texttt{MERGE} Delta r\'e\'ecrivent des fichiers \`a chaque batch ; nous n'avons pas isol\'e la part de chaque facteur. Ces valeurs sont \`a lire comme celles d'une maquette sur un poste, non comme des performances de production.
+
+\begin{figure}[H]\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=0.97\linewidth]{assets/p5_gold.png}}
+\caption{Console MinIO, couche Gold : tables Delta \texttt{kpi\_city\_10min} et \texttt{rates\_city\_sliding}, sessions Parquet et dossier de la Partie 6}\label{fig:p5gold}\end{figure}
+\noindent Le bucket contient alors 2\,723 objets pour 32,9\,Mio, dont les 754 fichiers Parquet du Silver.
+
+%-----------------------------------------------------
+\chapter{Analyse de Graphes : GraphFrames et GraphX}
+\section{Mod\`ele du Graphe}
+Le r\'eseau est un graphe \textbf{orient\'e et pond\'er\'e} $G=(V,E)$. Chaque sommet est une station (400 au total) portant ville, zone, capacit\'e et coordonn\'ees. Chaque ar\^ete $(a,b)$ agr\`ege les trajets termin\'es de $a$ vers $b$ et porte leur nombre, la dur\'ee moyenne, la distance moyenne et la p\'eriode (matin, journ\'ee, soir).
+\begin{table}[H]\centering\small
+\caption{Taille du graphe par ville}\label{tab:graph}
+\begin{tabular}{@{}lrrr@{}}\toprule\textbf{Ville}&\textbf{Sommets}&\textbf{Ar\^etes}&\textbf{Trajets}\\\midrule
+Casablanca&160&4\,338&6\,682\\Rabat&100&2\,189&3\,743\\Marrakech&90&1\,741&3\,197\\Tanger&50&768&1\,500\\\midrule
+\textbf{Total}&\textbf{400}&\textbf{9\,036}&\textbf{15\,122}\\\bottomrule\end{tabular}\end{table}
+Le contr\^ole d'int\'egrit\'e ne trouve aucune ar\^ete orpheline. On rel\`eve 186 boucles (trajets de la station vers elle-m\^eme), exclues des motifs.
+
+\section{Analyse GraphFrames (PySpark)}
+\subsection{Motifs}
+Les motifs sont recherch\'es avec \texttt{g.find()}, filtr\'es par un seuil minimal de 5 trajets par ar\^ete :
+\begin{lstlisting}
+g.find("(a)-[e1]->(b); (b)-[e2]->(a)")            # aller-retour
+g.find("(a)-[e1]->(b); (b)-[e2]->(c); (c)-[e3]->(a)")  # boucle de 3 stations
+\end{lstlisting}
+Le Tableau~\ref{tab:motifs} synth\'etise les r\'esultats.
+\begin{table}[H]\centering\small
+\caption{Motifs d\'etect\'es}\label{tab:motifs}
+\begin{tabular}{@{}l r P{7.4cm}@{}}\toprule\textbf{Motif}&\textbf{Nombre}&\textbf{Exemple}\\\midrule
+Allers-retours&29&\texttt{S-RAB-044}$\leftrightarrow$\texttt{S-RAB-073} (98 et 86 trajets)\\
+Boucles de 3 stations&8&\texttt{S-MAR-002}$\rightarrow$\texttt{S-MAR-055}$\rightarrow$\texttt{S-MAR-023} (111 trajets par ar\^ete)\\
+Flux pendulaires&20&\texttt{S-RAB-073} (r\'esidence) vers \texttt{S-RAB-044} (travail) : 81 le matin, 97 le soir\\
+Corridors&43&Marrakech, Rabat et Casablanca, avec dur\'ee et distance moyennes\\\bottomrule\end{tabular}\end{table}
+La boucle \`a Marrakech correspond exactement au circuit touristique inject\'e dans les donn\'ees, ce qui valide la d\'etection. Le script v\'erifie aussi que les motifs trouv\'es par \texttt{find()} sont identiques \`a ceux d'un calcul par jointures SQL (allers-retours et boucles de 3 : \texttt{True}). Sur le cluster, les recherches de motifs prennent 0,53\,s (allers-retours) et 0,48\,s (boucles de 3).
+
+\begin{figure}[H]\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=0.72\linewidth]{assets/p6_motifs.png}}
+\caption{Sortie de \texttt{partie6\_graphframes.py} : allers-retours et boucles de 3 stations (capture du premier lancement, r\'esultats identiques)}\label{fig:p6motifs}\end{figure}
+
+\subsection{Soldes nets et rééquilibrage}
+Le solde net d'une station est $\text{arriv\'ees} - \text{d\'eparts}$, ramen\'e \`a la capacit\'e : $\rho_s=\text{solde}_s/\text{capacit\'e}_s$. Une station est signal\'ee quand $\rho_s$ d\'epasse $\pm0{,}15$ par jour ou $\pm0{,}30$ par p\'eriode. L'analyse \textbf{structurelle} (sur tous les trajets) donne 5 recommandations, et l'analyse \textbf{de pointe} 15 stations le matin et 16 le soir, soit 36 stations \`a r\'e\'equilibrer au total.
+\begin{table}[H]\centering\small
+\caption{Recommandations de r\'e\'equilibrage structurel}\label{tab:reco}
+\begin{tabular}{@{}l l l r r P{2.0cm}@{}}\toprule\textbf{Station}&\textbf{Ville}&\textbf{Action}&$\rho_s$&\textbf{Qt\'e}&\textbf{Priorit\'e}\\\midrule
+\texttt{S-CAS-042}&Casablanca&R\'eapprovisionner&$-1{,}214$&25&haute\\
+\texttt{S-MAR-061}&Marrakech&R\'eapprovisionner&$-0{,}264$&3&normale\\
+\texttt{S-CAS-114}&Casablanca&R\'eapprovisionner&$-0{,}164$&2&haute\\
+\texttt{S-RAB-087}&Rabat&R\'eapprovisionner&$-0{,}150$&2&haute\\
+\texttt{S-CAS-012}&Casablanca&D\'elester (gare)&$+0{,}386$&4&haute\\\bottomrule\end{tabular}\end{table}
+La station \texttt{S-CAS-042} d\'epasse tous les seuils : 340 d\'eparts pour aucune arriv\'ee, soit un solde net de $-24{,}3$ v\'ehicules par jour pour une capacit\'e de 20 (Figure~\ref{fig:p6bal}). Le plan de transfert propose 3 v\'ehicules depuis la gare voisine \texttt{S-CAS-012} (2,5\,km), puis 22 depuis le d\'ep\^ot, faute d'autre station en surplus exploitable, soit les 25 recommand\'es. Tous p\'erim\`etres confondus (structurel et pointes), 41 mouvements de camion sont recommand\'es.
+
+\begin{figure}[H]\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=0.85\linewidth]{assets/p6_balance.png}}
+\caption{Stations qui se vident (« sources ») et qui saturent (« puits ») : solde net par jour rapport\'e \`a la capacit\'e}\label{fig:p6bal}\end{figure}
+
+\subsection{V\'erification des sc\'enarios inject\'es}
+Les v\'erifications automatiques sont toutes r\'eussies (verdict \texttt{OK}) : station qui se vide (ratio $-1{,}2143$ pour un seuil de $-0{,}15$), boucle touristique de Marrakech, 20 corridors sur 20 le matin et 20 sur 20 le soir, et v\'ehicule \`a pannes r\'ep\'et\'ees \texttt{V-SC-0666} (142 signalements contre 3 pour le suivant). Le tableau de bord de la Figure~\ref{fig:p6dash} les r\'eunit avec les KPI par ville de la couche Gold (fen\^etres de 10 minutes, lues dans la table Delta), les recommandations et le r\'eseau.
+
+\begin{figure}[H]\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=0.78\linewidth]{assets/p6_dashboard.png}}
+\caption{Tableau de bord \texttt{dashboard.html} : PageRank, r\'e\'equilibrage recommand\'e, sc\'enarios retrouv\'es et r\'eseau (KPI par ville lus dans la table Delta Gold)}\label{fig:p6dash}\end{figure}
+
+\section{Analyse GraphX (Scala)}
+Le programme \texttt{graphx/PedaliGraphX.scala} est lanc\'e par \texttt{./scripts/run\_graphx.sh} (\texttt{spark-shell -i}). Chaque station re\c coit un identifiant num\'erique par \texttt{zipWithIndex}. Il calcule les degr\'es, le PageRank statique (10 it\'erations, probabilit\'e de t\'el\'eportation 0,15) et avec tol\'erance, les composantes connexes et les plus courts chemins vers les gares principales de Casablanca et Rabat. Il \'ecrit au m\^eme sch\'ema Parquet que GraphFrames.
+
+\begin{table}[H]\centering\small
+\caption{Les trois premi\`eres stations par PageRank GraphX}\label{tab:pr}
+\begin{tabular}{@{}l l l r@{}}\toprule\textbf{Ville}&\textbf{Rang}&\textbf{Station (zone)}&\textbf{PageRank}\\\midrule
+Casablanca&1&\texttt{S-CAS-060} (centre d'affaires)&3,336\\&2&\texttt{S-CAS-012} (gare)&3,324\\&3&\texttt{S-CAS-059} (tourisme)&2,926\\\midrule
+Rabat&1&\texttt{S-RAB-091} (gare)&3,436\\&2&\texttt{S-RAB-001} (gare)&2,429\\&3&\texttt{S-RAB-069} (centre d'affaires)&2,262\\\midrule
+Marrakech&1&\texttt{S-MAR-007} (tourisme)&2,157\\&2&\texttt{S-MAR-080} (centre d'affaires)&2,004\\&3&\texttt{S-MAR-085} (tourisme)&1,909\\\midrule
+Tanger&1&\texttt{S-TAN-043} (centre d'affaires)&2,662\\&2&\texttt{S-TAN-014} (centre d'affaires)&2,167\\&3&\texttt{S-TAN-048} (centre d'affaires)&2,102\\\bottomrule\end{tabular}\end{table}
+Chaque ville forme une \textbf{composante connexe unique} : le r\'eseau est coh\'erent. Depuis la gare principale \texttt{S-CAS-001}, les 160 stations sont atteignables en 3 trajets au plus (1,79 en moyenne) ; depuis \texttt{S-RAB-001}, les 100 stations le sont en 2 au plus (1,41 en moyenne).
+
+Le r\'esultat le plus instructif est que la station au PageRank le plus bas du r\'eseau est \texttt{S-CAS-042} (0,151), \textbf{alors qu'elle est la plus urgente \`a r\'e\'equilibrer}. La centralit\'e mesure l'importance d'une station comme destination ; elle ne dit rien du d\'es\'equilibre d'une station qui ne re\c coit jamais de v\'ehicule. Les deux indicateurs sont donc compl\'ementaires.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.78\linewidth]{assets/graph_Casablanca.png}
+\caption{R\'eseau de Casablanca (taille des sommets proportionnelle au PageRank)}\label{fig:graphcas}\end{figure}
+
+\section{Recoupement GraphX, GraphFrames et r\'ef\'erence NumPy}
+\begin{table}[H]\centering\small
+\caption{GraphX contre GraphFrames et r\'ef\'erence NumPy (Marrakech)}\label{tab:comp}
+\begin{tabular}{@{}l c@{}}\toprule\textbf{Crit\`ere}&\textbf{R\'esultat}\\\midrule
+Degr\'es entrants et sortants identiques&100\,\%\\
+Degr\'es pond\'er\'es (trajets) identiques&100\,\%\\
+\'Ecart maximal de PageRank (GraphX contre r\'ef\'erence / GraphFrames)&$2{,}0\times10^{-15}$ / $1{,}8\times10^{-15}$\\
+Corr\'elation de Spearman des rangs&1,0\\
+Stations communes dans le top 10&10 sur 10\\\bottomrule\end{tabular}\end{table}
+Les r\'esultats de GraphX co\"incident avec ceux de GraphFrames (jar \texttt{graphframes-0.8.3-spark3.5}) et d'une r\'ef\'erence NumPy du PageRank qui reproduit l'algorithme de GraphX (y compris la normalisation finale de la somme \`a $N$). L'accord n'est pas surprenant : le PageRank de GraphFrames encapsule celui de GraphX, et le recoupement sert surtout \`a contr\^oler que les deux cha\^ines de lecture et d'export traitent les m\^emes donn\'ees.
+
+Sur le plan de l'usage, GraphFrames \'enonce les motifs de fa\c con d\'eclarative et s'int\`egre aux DataFrames, mais il d\'epend d'un package externe. GraphX est plus proche du moteur, mais impose Scala et des identifiants num\'eriques. Le Tableau~\ref{tab:tim} donne les temps mesur\'es sur le cluster (400 sommets, 9\,036 ar\^etes) ; ils sont indicatifs, car le graphe est petit et les deux moteurs n'ex\'ecutent pas exactement les m\^emes \'etapes.
+\begin{table}[H]\centering\small
+\caption{Temps d'ex\'ecution sur le cluster (secondes)}\label{tab:tim}
+\begin{tabular}{@{}l r r@{}}\toprule\textbf{\'Etape}&\textbf{GraphFrames}&\textbf{GraphX}\\\midrule
+Degr\'es&2,773&0,403\\PageRank (10 it\'erations)&9,719&3,179\\Composantes connexes&12,872&0,620\\Plus courts chemins&--&1,149\\
+Allers-retours / boucles de 3 (\texttt{find})&0,533 / 0,476&--\\\bottomrule\end{tabular}\end{table}
+\noindent GraphX est plus rapide \`a chaque \'etape comparable sur ce jeu de donn\'ees ; nous n'avons pas \'etudi\'e l'origine de l'\'ecart. GraphFrames a aussi demand\'e un r\'eglage : les composantes connexes ont d'abord fait \'echouer le Driver par manque de m\'emoire (\texttt{OutOfMemoryError}, 1\,Gio par d\'efaut), et l'analyse n'a abouti qu'avec 3\,Gio et l'ex\'ecution adaptative d\'esactiv\'ee.
+
+\begin{figure}[H]\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=0.92\linewidth]{assets/p6_graphx_term.png}}
+\caption{Sortie de GraphX dans \texttt{spark-shell} : sommets, ar\^etes, temps et distances aux gares de r\'ef\'erence}\label{fig:p6gx}\end{figure}
+
+\begin{figure}[H]\centering
+\fcolorbox{gris!50}{white}{\includegraphics[width=0.85\linewidth]{assets/p6_minio.png}}
+\caption{Console MinIO : \texttt{lake/gold/graph\_analysis} (haut, partitionn\'e par ville) et \texttt{city=Rabat} (bas, un dossier par type de r\'esultat)}\label{fig:p6minio}\end{figure}
+
+\section{Limites}
+\begin{itemize}
+\item Les r\'esultats de graphe proviennent de donn\'ees synth\'etiques, donc les seuils de r\'e\'equilibrage sont \`a recalibrer sur des donn\'ees r\'eelles.
+\item Le graphe est statique (un instantan\'e Silver) ; un suivi en continu demanderait un recalcul p\'eriodique.
+\item Les distances de transfert sont \`a vol d'oiseau, sans r\'eseau routier.
+\item Les composantes connexes de GraphFrames sont gourmandes en m\'emoire du Driver (plan d'ex\'ecution it\'eratif) ; sur un graphe plus grand, il faudrait \'etudier une autre configuration. Un premier lancement du tableau de bord affichait un panneau KPI Gold vide : son script ouvrait la session Spark sans l'extension Delta. L'option \texttt{delta=True} a corrig\'e ce d\'efaut, et le panneau affiche maintenant les KPI par ville.
+\end{itemize}
+
+%-----------------------------------------------------
+\chapter{Conclusion G\'en\'erale et Perspectives}
+\section{Bilan des R\'ealisations}
+Le projet \textbf{Pedali} a permis de construire une cha\^ine Big Data compl\`ete, de la collecte des \'ev\'enements \`a la recommandation de r\'e\'equilibrage :
+\begin{enumerate}
+\item \textbf{Plateforme reproductible} : 8 services d\'emarr\'es par une seule commande Docker Compose, versions fix\'ees.
+\item \textbf{Batch comparatif} : RDD, DataFrame et SQL mesur\'es, plans \texttt{explain} commentés, UDF chiffr\'ee (3,2 fois plus lente \`a 624\,720 lignes).
+\item \textbf{Streaming ma\^itris\'e} : cinq requ\^etes parall\`eles, r\`egle exacte du watermark, fen\^etres tumbling, sliding et session.
+\item \textbf{Production fiable} : Silver sans doublons, Gold Delta idempotent, reprise exacte par comparaison des offsets.
+\item \textbf{Graphes} : r\'esultats GraphX recoup\'es par une impl\'ementation ind\'ependante (\'ecart $<10^{-14}$) et une liste motiv\'ee de stations \`a r\'e\'equilibrer.
+\end{enumerate}
+
+\section{Limites Assum\'ees}
+Les six parties ont \'et\'e ex\'ecut\'ees sur le cluster Docker, GraphFrames et GraphX compris. Les latences du pipeline de production (Partie 5) sont celles d'un poste de travail \`a quatre c\oe urs, pas celles d'un cluster de production. Les donn\'ees sont synth\'etiques.
+
+\section{Perspectives d'\'Evolution}
+\begin{enumerate}
+\item \textbf{Tableau de bord d'exploitation} aliment\'e par les tables Gold, avec alertes sur les stations \`a vider.
+\item \textbf{Pr\'evision de la demande} par station et par heure pour anticiper le r\'e\'equilibrage au lieu de le constater.
+\item \textbf{Passage en production} : cluster Kubernetes, Schema Registry pour Kafka, tests automatis\'es en int\'egration continue.
+\item \textbf{Graphe dynamique} : recalcul glissant du PageRank et des soldes nets sur fen\^etres temporelles.
+\end{enumerate}
+
+%=====================================================  BIBLIOGRAPHIE
+\clearpage
+\chapter*{Bibliographie et Webographie}
+\addcontentsline{toc}{chapter}{Bibliographie et Webographie}
+\markboth{Bibliographie et Webographie}{}
+\small
+\begin{description}[leftmargin=2.2em,labelwidth=1.8em,labelsep=0.4em,itemsep=3pt,font=\normalfont]
+\item[{[1]}] \textbf{Zaharia, M. et al.} (2012). \textit{Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing}. NSDI '12, 15--28.
+\item[{[2]}] \textbf{Armbrust, M. et al.} (2015). \textit{Spark SQL: Relational Data Processing in Spark}. ACM SIGMOD, 1383--1394.
+\item[{[3]}] \textbf{Armbrust, M. et al.} (2018). \textit{Structured Streaming: A Declarative API for Real-Time Applications in Apache Spark}. ACM SIGMOD, 601--613.
+\item[{[4]}] \textbf{Gonzalez, J. E. et al.} (2014). \textit{GraphX: Graph Processing in a Distributed Dataflow Framework}. OSDI '14, 599--613.
+\item[{[5]}] \textbf{Dave, A. et al.} (2016). \textit{GraphFrames: An Integrated API for Mixing Graph and Relational Queries}. GRADES '16.
+\item[{[6]}] \textbf{Page, L., Brin, S., Motwani, R., Winograd, T.} (1999). \textit{The PageRank Citation Ranking: Bringing Order to the Web}. Stanford InfoLab.
+\item[{[7]}] \textbf{Armbrust, M. et al.} (2020). \textit{Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores}. PVLDB 13(12), 3411--3424.
+\item[{[8]}] \textbf{Apache Software Foundation} (2024). \textit{Structured Streaming Programming Guide, Spark 3.5.3}. \url{https://spark.apache.org/docs/3.5.3/structured-streaming-programming-guide.html}
+\item[{[9]}] \textbf{Apache Software Foundation} (2024). \textit{GraphX Programming Guide, Spark 3.5.3}. \url{https://spark.apache.org/docs/3.5.3/graphx-programming-guide.html}
+\item[{[10]}] \textbf{Apache Software Foundation} (2024). \textit{Apache Kafka Documentation, 3.7}. \url{https://kafka.apache.org/documentation/}
+\item[{[11]}] \textbf{MinIO, Inc.} (2024). \textit{MinIO Object Storage for S3 Compatibility}. \url{https://min.io/docs/minio/linux/index.html}
+\item[{[12]}] \textbf{Delta Lake Project} (2024). \textit{Delta Lake Documentation}. \url{https://docs.delta.io/}
+\item[{[13]}] \textbf{GraphFrames} (2024). \textit{GraphFrames User Guide}. \url{https://graphframes.github.io/graphframes/}
+\item[{[14]}] \textbf{Docker, Inc.} (2024). \textit{Docker Compose Documentation}. \url{https://docs.docker.com/compose/}
+\end{description}
+\normalsize
+
+%=====================================================  ANNEXES
+\clearpage
+\chapter*{Annexes Techniques}
+\addcontentsline{toc}{chapter}{Annexes Techniques}
+\markboth{Annexes Techniques}{}
+\section*{A. Commandes de lancement}
+\begin{lstlisting}
+docker compose up -d --build                       # démarrage de la plateforme
+python3 producer/producer.py --mode file --n 50000  # génération des données
+docker exec -it jupyter python3 /workspace/notebooks/partie2_rdd.py
+docker exec -it jupyter python3 /workspace/notebooks/partie3_dataframes.py
+./scripts/start_producer.sh 20                      # flux Kafka (20 évts/s)
+docker exec -it jupyter python3 /workspace/notebooks/partie4_streaming.py --duration 180 --reset
+./scripts/demo_part5.sh                             # pipeline + reprise (~12 min)
+docker exec -it jupyter python3 /workspace/notebooks/partie6_graphframes.py
+./scripts/run_graphx.sh                             # GraphX (Scala)
+\end{lstlisting}
+\section*{B. Exemple d'\'ev\'enement du flux \texttt{trips}}
+\begin{lstlisting}
+{"trip_id": "T-00078214", "user_id": "U-20418", "vehicle_id": "V-EB-0931",
+ "vehicle_type": "EBIKE", "start_station": "S-CAS-042", "end_station": "S-CAS-117",
+ "city": "Casablanca", "status": "ENDED", "duration_s": 1260, "distance_km": 4.7,
+ "battery_pct": 38, "price_mad": 18.50, "event_time": "2026-11-15T08:14:32Z"}
+\end{lstlisting}
+\section*{C. Sch\'ema de sortie des analyses de graphes}
+\texttt{city, result\_type, station\_id, related\_station\_id, period, metric, value, rank, details}, en Parquet partitionn\'e par ville et type de r\'esultat (\texttt{gold/graph\_analysis}).
+\end{document}

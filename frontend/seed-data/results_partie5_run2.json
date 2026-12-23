@@ -1,0 +1,157 @@
+{
+  "sessions": {
+    "batches": 10,
+    "batches_avec_donnees": 10,
+    "lignes_lues": 12463,
+    "debit_entree_moy_lignes_s": 49.1,
+    "debit_traitement_moy_lignes_s": 86.9,
+    "latence_microbatch_ms_mediane": 8261,
+    "latence_microbatch_ms_p95": 19306,
+    "premier_batch_id": 15,
+    "dernier_batch_id": 24,
+    "startOffset_premier_batch": {
+      "trips": {
+        "2": 8304,
+        "1": 8551,
+        "0": 8555
+      }
+    },
+    "endOffset_dernier_batch": {
+      "trips": {
+        "2": 12457,
+        "1": 12782,
+        "0": 12634
+      }
+    },
+    "watermark_final": "2026-12-23T00:41:09.000Z"
+  },
+  "sessions_live": {
+    "batches": 10,
+    "batches_avec_donnees": 10,
+    "lignes_lues": 12463,
+    "debit_entree_moy_lignes_s": 43.1,
+    "debit_traitement_moy_lignes_s": 82.6,
+    "latence_microbatch_ms_mediane": 8672,
+    "latence_microbatch_ms_p95": 21703,
+    "premier_batch_id": 14,
+    "dernier_batch_id": 23,
+    "startOffset_premier_batch": {
+      "trips": {
+        "2": 8304,
+        "1": 8551,
+        "0": 8555
+      }
+    },
+    "endOffset_dernier_batch": {
+      "trips": {
+        "2": 12457,
+        "1": 12782,
+        "0": 12634
+      }
+    },
+    "watermark_final": null
+  },
+  "silver": {
+    "batches": 10,
+    "batches_avec_donnees": 10,
+    "lignes_lues": 12463,
+    "debit_entree_moy_lignes_s": 39.9,
+    "debit_traitement_moy_lignes_s": 76.7,
+    "latence_microbatch_ms_mediane": 8524,
+    "latence_microbatch_ms_p95": 26456,
+    "premier_batch_id": 14,
+    "dernier_batch_id": 23,
+    "startOffset_premier_batch": {
+      "trips": {
+        "2": 8304,
+        "1": 8551,
+        "0": 8555
+      }
+    },
+    "endOffset_dernier_batch": {
+      "trips": {
+        "2": 12457,
+        "1": 12782,
+        "0": 12634
+      }
+    },
+    "watermark_final": "2026-12-23T00:41:09.000Z"
+  },
+  "kpi": {
+    "batches": 3,
+    "batches_avec_donnees": 3,
+    "lignes_lues": 10579,
+    "debit_entree_moy_lignes_s": 81.6,
+    "debit_traitement_moy_lignes_s": 182.2,
+    "latence_microbatch_ms_mediane": 27543,
+    "latence_microbatch_ms_p95": 78945,
+    "premier_batch_id": 5,
+    "dernier_batch_id": 7,
+    "startOffset_premier_batch": {
+      "trips": {
+        "2": 8172,
+        "1": 8402,
+        "0": 8420
+      }
+    },
+    "endOffset_dernier_batch": {
+      "trips": {
+        "2": 11691,
+        "1": 12001,
+        "0": 11881
+      }
+    },
+    "watermark_final": "2026-12-23T00:35:27.000Z"
+  },
+  "rates": {
+    "batches": 3,
+    "batches_avec_donnees": 3,
+    "lignes_lues": 10577,
+    "debit_entree_moy_lignes_s": 82.5,
+    "debit_traitement_moy_lignes_s": 180.7,
+    "latence_microbatch_ms_mediane": 27167,
+    "latence_microbatch_ms_p95": 78656,
+    "premier_batch_id": 5,
+    "dernier_batch_id": 7,
+    "startOffset_premier_batch": {
+      "trips": {
+        "2": 8167,
+        "1": 8403,
+        "0": 8422
+      }
+    },
+    "endOffset_dernier_batch": {
+      "trips": {
+        "2": 11690,
+        "1": 12000,
+        "0": 11879
+      }
+    },
+    "watermark_final": "2026-12-23T00:35:26.000Z"
+  },
+  "reprise": {
+    "checkpoint_avant": {
+      "trips": {
+        "2": 8304,
+        "1": 8551,
+        "0": 8555
+      }
+    },
+    "checkpoint_apres": {
+      "trips": {
+        "2": 12457,
+        "1": 12782,
+        "0": 12634
+      }
+    },
+    "startOffset_premier_batch": {
+      "trips": {
+        "2": 8304,
+        "1": 8551,
+        "0": 8555
+      }
+    },
+    "reprise_exacte": true
+  },
+  "_mode": "cluster"
+}

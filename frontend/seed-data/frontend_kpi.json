@@ -1,0 +1,98 @@
+[
+ {
+  "city": "Casablanca",
+  "window_start": "2026-12-23 00:40:00",
+  "window_end": "2026-12-23 00:50:00",
+  "nb_trajets_termines": 1426,
+  "ca_mad": 51125.28,
+  "duree_moyenne_s": 1587.0
+ },
+ {
+  "city": "Marrakech",
+  "window_start": "2026-12-23 00:40:00",
+  "window_end": "2026-12-23 00:50:00",
+  "nb_trajets_termines": 658,
+  "ca_mad": 24382.63,
+  "duree_moyenne_s": 1627.3
+ },
+ {
+  "city": "Rabat",
+  "window_start": "2026-12-23 00:40:00",
+  "window_end": "2026-12-23 00:50:00",
+  "nb_trajets_termines": 858,
+  "ca_mad": 30320.87,
+  "duree_moyenne_s": 1568.2
+ },
+ {
+  "city": "Tanger",
+  "window_start": "2026-12-23 00:40:00",
+  "window_end": "2026-12-23 00:50:00",
+  "nb_trajets_termines": 339,
+  "ca_mad": 11599.51,
+  "duree_moyenne_s": 1502.8
+ },
+ {
+  "city": "Casablanca",
+  "window_start": "2026-12-23 00:30:00",
+  "window_end": "2026-12-23 00:40:00",
+  "nb_trajets_termines": 1587,
+  "ca_mad": 56034.32,
+  "duree_moyenne_s": 1549.6
+ },
+ {
+  "city": "Marrakech",
+  "window_start": "2026-12-23 00:30:00",
+  "window_end": "2026-12-23 00:40:00",
+  "nb_trajets_termines": 734,
+  "ca_mad": 26895.73,
+  "duree_moyenne_s": 1627.5
+ },
+ {
+  "city": "Rabat",
+  "window_start": "2026-12-23 00:30:00",
+  "window_end": "2026-12-23 00:40:00",
+  "nb_trajets_termines": 930,
+  "ca_mad": 32625.73,
+  "duree_moyenne_s": 1547.0
+ },
+ {
+  "city": "Tanger",
+  "window_start": "2026-12-23 00:30:00",
+  "window_end": "2026-12-23 00:40:00",
+  "nb_trajets_termines": 345,
+  "ca_mad": 12389.02,
+  "duree_moyenne_s": 1575.7
+ },
+ {
+  "city": "Casablanca",
+  "window_start": "2026-12-23 00:20:00",
+  "window_end": "2026-12-23 00:30:00",
+  "nb_trajets_termines": 1465,
+  "ca_mad": 50279.36,
+  "duree_moyenne_s": 1508.1
+ },
+ {
+  "city": "Marrakech",
+  "window_start": "2026-12-23 00:20:00",
+  "window_end": "2026-12-23 00:30:00",
+  "nb_trajets_termines": 644,
+  "ca_mad": 22631.62,
+  "duree_moyenne_s": 1574.1
+ },
+ {
+  "city": "Rabat",
+  "window_start": "2026-12-23 00:20:00",
+  "window_end": "2026-12-23 00:30:00",
+  "nb_trajets_termines": 767,
+  "ca_mad": 27528.25,
+  "duree_moyenne_s": 1583.3
+ },
+ {
+  "city": "Tanger",
+  "window_start": "2026-12-23 00:20:00",
+  "window_end": "2026-12-23 00:30:00",
+  "nb_trajets_termines": 340,
+  "ca_mad": 12186.89,
+  "duree_moyenne_s": 1585.8
+ }
+]

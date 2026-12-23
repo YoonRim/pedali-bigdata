@@ -1,0 +1,40 @@
+# Front-end : dépendances, build, données générées par `npm run sync`
+frontend/node_modules/
+frontend/dist/
+frontend/public/data/pedali.json
+
+# Données volumineuses, régénérables avec producer/producer.py
+data/trips_history.jsonl
+
+# Python / Jupyter / Spark
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# LaTeX (les PDF des livrables restent versionnés)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+
+# Éditeurs, système, temporaires
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+~$*

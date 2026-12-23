@@ -1,0 +1,23 @@
+{
+  "label": "apres",
+  "silver_lignes": 36990,
+  "silver_doublons_trip_id_status": 0,
+  "gold_lignes": 19,
+  "gold_versions": 8,
+  "checkpoint_dernier_batch_commite": 23,
+  "checkpoint_offsets": {
+    "trips": {
+      "2": 12457,
+      "1": 12782,
+      "0": 12634
+    }
+  },
+  "kafka_messages_lus": 37873,
+  "kafka_evenements_distincts": 37123,
+  "absents_du_silver": 133,
+  "absents_car_trop_en_retard": 133,
+  "absents_inexpliques": 0,
+  "sans_perte": true,
+  "sans_doublon": true,
+  "_mode": "cluster"
+}

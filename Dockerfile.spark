@@ -1,0 +1,29 @@
+# Image commune : Spark Master, Workers et Jupyter (même Python partout => pas de conflit driver/executors)
+FROM apache/spark:3.5.3-scala2.12-java17-python3-ubuntu
+USER root
+
+RUN apt-get update && apt-get install -y --no-install-recommends python3-pip curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# kafka-python 2.0.2 : version utilisée par le producer et par le listener de supervision des offsets
+RUN pip3 install --no-cache-dir \
+    pyspark==3.5.3 jupyterlab pandas matplotlib networkx numpy kafka-python==2.0.2 delta-spark==3.2.0
+
+ARG MVN=https://repo1.maven.org/maven2
+# S3A (MinIO) : Hadoop 3.3.4 pour Spark 3.5.3
+# Kafka : connecteur Structured Streaming + dépendances (versions de Spark 3.5.3)
+# Delta Lake 3.2.0 (compatible Spark 3.5) ; GraphFrames 0.8.3 pour Spark 3.5 / Scala 2.12
+RUN cd /opt/spark/jars \
+ && curl -fsSLO $MVN/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar \
+ && curl -fsSLO $MVN/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar \
+ && curl -fsSLO $MVN/org/apache/spark/spark-sql-kafka-0-10_2.12/3.5.3/spark-sql-kafka-0-10_2.12-3.5.3.jar \
+ && curl -fsSLO $MVN/org/apache/spark/spark-token-provider-kafka-0-10_2.12/3.5.3/spark-token-provider-kafka-0-10_2.12-3.5.3.jar \
+ && curl -fsSLO $MVN/org/apache/kafka/kafka-clients/3.4.1/kafka-clients-3.4.1.jar \
+ && curl -fsSLO $MVN/org/apache/commons/commons-pool2/2.11.1/commons-pool2-2.11.1.jar \
+ && curl -fsSLO $MVN/io/delta/delta-spark_2.12/3.2.0/delta-spark_2.12-3.2.0.jar \
+ && curl -fsSLO $MVN/io/delta/delta-storage/3.2.0/delta-storage-3.2.0.jar \
+ && curl -fsSLO https://repos.spark-packages.org/graphframes/graphframes/0.8.3-spark3.5-s_2.12/graphframes-0.8.3-spark3.5-s_2.12.jar
+
+ENV LANG=C.UTF-8
+ENV PYSPARK_PYTHON=python3
+ENV PYSPARK_DRIVER_PYTHON=python3

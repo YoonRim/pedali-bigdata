@@ -1,0 +1,158 @@
+{
+  "revenue_df_s": 0.457,
+  "stages_revenue_df": [
+    29,
+    30,
+    31
+  ],
+  "revenue_sql_s": 0.292,
+  "revenue_rdd_s": 0.105,
+  "zone_kpi": [
+    [
+      "Casablanca",
+      "résidentiel",
+      3067,
+      111274.64
+    ],
+    [
+      "Casablanca",
+      "centre d'affaires",
+      1834,
+      66828.27
+    ],
+    [
+      "Casablanca",
+      "tourisme",
+      706,
+      25285.93
+    ],
+    [
+      "Casablanca",
+      "université",
+      488,
+      17817.36
+    ],
+    [
+      "Casablanca",
+      "gare",
+      425,
+      14852.17
+    ],
+    [
+      "Casablanca",
+      "plage",
+      379,
+      13834.72
+    ],
+    [
+      "Marrakech",
+      "tourisme",
+      1187,
+      36603.32
+    ],
+    [
+      "Marrakech",
+      "centre d'affaires",
+      883,
+      30772.49
+    ],
+    [
+      "Marrakech",
+      "résidentiel",
+      841,
+      30282.9
+    ],
+    [
+      "Marrakech",
+      "université",
+      199,
+      6903.24
+    ],
+    [
+      "Marrakech",
+      "gare",
+      192,
+      6881.17
+    ],
+    [
+      "Rabat",
+      "résidentiel",
+      1432,
+      50836.96
+    ],
+    [
+      "Rabat",
+      "centre d'affaires",
+      1248,
+      44673.48
+    ],
+    [
+      "Rabat",
+      "gare",
+      435,
+      15364.15
+    ],
+    [
+      "Rabat",
+      "université",
+      280,
+      9844.83
+    ],
+    [
+      "Rabat",
+      "tourisme",
+      239,
+      8455.74
+    ],
+    [
+      "Rabat",
+      "plage",
+      235,
+      8309.86
+    ],
+    [
+      "Tanger",
+      "centre d'affaires",
+      565,
+      20433.4
+    ],
+    [
+      "Tanger",
+      "résidentiel",
+      543,
+      18858.37
+    ],
+    [
+      "Tanger",
+      "gare",
+      175,
+      6402.22
+    ],
+    [
+      "Tanger",
+      "tourisme",
+      95,
+      3297.18
+    ],
+    [
+      "Tanger",
+      "université",
+      87,
+      3210.56
+    ],
+    [
+      "Tanger",
+      "plage",
+      83,
+      3055.48
+    ]
+  ],
+  "udf_s": 0.413,
+  "when_s": 0.322,
+  "silver_rows": 50000,
+  "raw_rows": 51036,
+  "big_rows": 624720,
+  "udf_big_s": 0.585,
+  "when_big_s": 0.253,
+  "_mode": "local[2] (exécution de référence)"
+}

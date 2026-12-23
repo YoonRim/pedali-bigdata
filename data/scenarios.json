@@ -1,0 +1,100 @@
+{
+  "drain_station": "S-CAS-042",
+  "tourist_loop": [
+    "S-MAR-002",
+    "S-MAR-055",
+    "S-MAR-023"
+  ],
+  "faulty_vehicle": "V-SC-0666",
+  "commuter_corridors": {
+    "Casablanca": [
+      {
+        "residential": "S-CAS-090",
+        "business": "S-CAS-024"
+      },
+      {
+        "residential": "S-CAS-084",
+        "business": "S-CAS-050"
+      },
+      {
+        "residential": "S-CAS-040",
+        "business": "S-CAS-065"
+      },
+      {
+        "residential": "S-CAS-138",
+        "business": "S-CAS-110"
+      },
+      {
+        "residential": "S-CAS-037",
+        "business": "S-CAS-114"
+      },
+      {
+        "residential": "S-CAS-049",
+        "business": "S-CAS-137"
+      },
+      {
+        "residential": "S-CAS-055",
+        "business": "S-CAS-099"
+      },
+      {
+        "residential": "S-CAS-031",
+        "business": "S-CAS-030"
+      }
+    ],
+    "Rabat": [
+      {
+        "residential": "S-RAB-048",
+        "business": "S-RAB-087"
+      },
+      {
+        "residential": "S-RAB-084",
+        "business": "S-RAB-097"
+      },
+      {
+        "residential": "S-RAB-073",
+        "business": "S-RAB-044"
+      },
+      {
+        "residential": "S-RAB-066",
+        "business": "S-RAB-045"
+      },
+      {
+        "residential": "S-RAB-023",
+        "business": "S-RAB-028"
+      }
+    ],
+    "Marrakech": [
+      {
+        "residential": "S-MAR-016",
+        "business": "S-MAR-040"
+      },
+      {
+        "residential": "S-MAR-064",
+        "business": "S-MAR-025"
+      },
+      {
+        "residential": "S-MAR-018",
+        "business": "S-MAR-061"
+      },
+      {
+        "residential": "S-MAR-088",
+        "business": "S-MAR-076"
+      }
+    ],
+    "Tanger": [
+      {
+        "residential": "S-TAN-030",
+        "business": "S-TAN-014"
+      },
+      {
+        "residential": "S-TAN-020",
+        "business": "S-TAN-023"
+      },
+      {
+        "residential": "S-TAN-025",
+        "business": "S-TAN-041"
+      }
+    ]
+  },
+  "note": "morning(6-10h): residential -> business ; evening(17-21h): business -> residential (heure locale UTC+1)"
+}
